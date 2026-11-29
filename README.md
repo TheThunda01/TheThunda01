@@ -1,6 +1,8 @@
 # Brandon J. Huynh, MPH
 
-I’m an infectious disease and public health researcher with a background in chemistry, molecular laboratory science, epidemiology, and biostatistics. I build tools to answer a question that comes up at the bench and in surveillance data alike. What can these measurements tell us?
+I’m a public health researcher and molecular laboratory scientist with a background in chemistry, epidemiology, and biostatistics. I’m interested in the choices that shape a result, from how we show missing weeks on a dengue map to which measurements we use to fit an enzyme curve.
+
+[Explore the dengue atlas](https://thethunda01.github.io/colombia-dengue-atlas/) · [Browse my projects](PROJECT_GUIDE.md) · [Read my public health writing](https://publichealthpost.org/disease/ais-least-glamorous-job/) · [Connect on LinkedIn](https://www.linkedin.com/in/brandon-huynh-mph-0326b7319/)
 
 ## Why is Bogotá hatched on the dengue map?
 
@@ -18,6 +20,8 @@ Each bar sums one week of published counts from Colombia’s National Institute 
 | --- | --- |
 | How does a surveillance trend change when you leave out the most recent weeks? | [Inspect the CDC data audit](https://github.com/TheThunda01/surveillance-data-quality/blob/main/results_public/report.md) |
 | Can two reviewers trace a disagreement to its source? | [Compare two synthetic extraction tables in EvidenceTrail](https://thethunda01.github.io/evidencetrail/) |
+| Did a more selective sampling rule improve GFP predictions? | [Read how four selection rules compared](https://github.com/TheThunda01/gfp-active-learning/blob/main/experiments/uncertainty_ablation/results/report.md) |
+| How much can one RNA-seq sample change the picture? | [See what changed when each sample was left out](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/results/leave_one_out_stability.csv) |
 | How well does a fitted curve pin down an enzyme’s parameters? | [Compare the full and reduced concentration ranges](https://github.com/TheThunda01/enzyme-kinetics-workbench/blob/main/docs/profile-explorer.md) |
 
 ## When a prediction fell short

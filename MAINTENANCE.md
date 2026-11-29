@@ -42,7 +42,7 @@ Use a fresh Windows checkout as well as Linux CI when changing byte-level input 
 
 Lead with the Atlas comparison, then offer routes to the surveillance audit, the reviewer demo, and the enzyme workbench. Link each featured result to its data. The complete inventory belongs in [PROJECT_GUIDE.md](PROJECT_GUIDE.md); implemented scope and future work belong in [PORTFOLIO_PLAN.md](PORTFOLIO_PLAN.md). Keep those pages and the profile pins aligned when a project's role changes.
 
-The featured reading path is Enzyme kinetics → GFP → MAPK. GFP is the current investigation; the reading order does not imply a data pipeline or a chronology of completed research. The intended pin order is Colombia Dengue Atlas, Surveillance Data Quality, EvidenceTrail, GFP, Enzyme Kinetics, and MAPK. GitHub manages these pins separately from the README.
+The featured reading path is Enzyme kinetics → GFP → MAPK. GFP is the current investigation; the reading order does not imply a data pipeline or a chronology of completed research. The intended pin order is Colombia Dengue Atlas, Surveillance Data Quality, EvidenceTrail, GFP, Pasilla Expression QC, and Enzyme Kinetics. Pasilla gives readers a route into the genomics work. GitHub manages these pins separately from the README.
 
 ### Rebuild the dengue chart
 
