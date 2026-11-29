@@ -56,7 +56,7 @@ gh repo edit TheThunda01/evidencetrail --homepage https://thethunda01.github.io/
 gh repo edit TheThunda01/gfp-active-learning --homepage https://thethunda01.github.io/gfp-active-learning/ --add-topic active-learning --add-topic machine-learning --add-topic computational-biology
 gh repo edit TheThunda01/pasilla-expression-qc --add-topic rna-seq --add-topic bioinformatics --add-topic quality-control
 gh repo edit TheThunda01/enzyme-kinetics-workbench --add-topic enzyme-kinetics --add-topic parameter-estimation --add-topic computational-biology
-gh repo edit TheThunda01/beyond-the-bug --description "A public chapter from Beyond the Bug on participation in global antimicrobial resistance surveillance." --add-topic antimicrobial-resistance --add-topic public-health --add-topic quarto
+gh repo edit TheThunda01/beyond-the-bug --homepage https://thethunda01.github.io/beyond-the-bug/ --description "A public chapter from Beyond the Bug on participation in global antimicrobial resistance surveillance." --add-topic antimicrobial-resistance --add-topic public-health --add-topic quarto
 ```
 
 To update the six cards on the profile itself, open [the profile](https://github.com/TheThunda01), choose **Customize your pins**, select the projects listed above in the intended pin order, and save. Drag the cards into order if needed. [GitHub’s guide to profile pins](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile) · [GitHub CLI reference](https://cli.github.com/manual/gh_repo_edit)

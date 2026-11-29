@@ -21,11 +21,11 @@ Read a project's question and example result first. Its README then leads to rep
 
 ### Colombia Dengue Surveillance Atlas
 
-Follow the same 52 weeks in two places. For Antioquia, the 2019 source contains 4,980 dengue cases and a population denominator of 6,518,070 residents, or 76.4 recorded cases per 100,000 residents. For Bogotá, those weeks contain no dengue records. The Atlas leaves the case count and rate unavailable. Select either view, then download the summary to inspect the calculation. [Explore Antioquia](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Explore Bogotá](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Inspect the Atlas code and data](https://github.com/TheThunda01/colombia-dengue-atlas)
+Follow the same 52 weeks in two places. For Antioquia, the 2019 source contains 4,980 dengue cases and a population denominator of 6,518,070 residents, or 76.4 recorded cases per 100,000 residents. For Bogotá, those weeks contain no dengue records. The Atlas leaves the case count and rate unavailable. Select either view, then download the summary to inspect the calculation. [Explore Antioquia](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Explore Bogotá](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Guía en español](https://thethunda01.github.io/colombia-dengue-atlas/es.html) · [Inspect the Atlas code and data](https://github.com/TheThunda01/colombia-dengue-atlas)
 
 ### Beyond the Bug
 
-This is the home for a Quarto book on antimicrobial-resistance data integration and genomic epidemiology. Visit the repository for available material and its publication status. [Beyond the Bug](https://github.com/TheThunda01/beyond-the-bug)
+More countries reported to the World Health Organization’s antimicrobial resistance surveillance program in 2023 than in 2016. What can that change tell us about resistance itself? The first chapter walks through the two published counts and the questions they leave open. The full APE and ILE manuscripts are still forthcoming. [Read the first chapter](https://thethunda01.github.io/beyond-the-bug/chapters/reporting.html) · [Explore the book repository](https://github.com/TheThunda01/beyond-the-bug)
 
 <a id="current-learning-investigation-gfp"></a>
 

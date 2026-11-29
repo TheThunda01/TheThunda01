@@ -8,7 +8,7 @@ I’m a public health researcher and molecular laboratory scientist with a backg
 
 In 2019, Colombia’s public surveillance data recorded **4,980 dengue cases in Antioquia**, with records in all 52 weeks. The same source has **no dengue records for Bogotá in any of those weeks**. Bogotá’s case count is unknown. I used hatching in the Colombia Dengue Surveillance Atlas so a reader could see that gap on the map.
 
-[Explore Antioquia in 2019](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Compare Bogotá for the same weeks](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=rate)
+[Explore Antioquia in 2019](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Compare Bogotá for the same weeks](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Guía en español](https://thethunda01.github.io/colombia-dengue-atlas/es.html)
 
 ![Weekly dengue counts in 2019. Antioquia recorded 4,980 cases across 52 weeks. Counts peaked at 155 in weeks 23 and 27. Hatching marks all 52 weeks for Bogotá, whose count is unknown.](docs/images/dengue-reporting-coverage.png)
 
@@ -34,6 +34,8 @@ All four comparisons reused the same evaluation measurements. I followed up with
 
 ## More of my work
 
-The project guide covers fourteen research and software demonstrations, the Atlas, and the *Beyond the Bug* book project. It includes the MAPK signaling simulation and Nature’s Perfume Lab, a visual introduction to plant aroma chemistry. [Find a project](PROJECT_GUIDE.md) · [See what I’m investigating next](PORTFOLIO_PLAN.md)
+In the first chapter of *Beyond the Bug*, I look at what happens to a global surveillance count when more countries take part. [Read “Who contributed to the count?”](https://thethunda01.github.io/beyond-the-bug/chapters/reporting.html)
+
+The [project guide](PROJECT_GUIDE.md) also covers my MAPK signaling simulation and Nature’s Perfume Lab, a visual introduction to plant aroma chemistry. [See what I’m investigating next](PORTFOLIO_PLAN.md)
 
 I developed these projects with AI assistance. I use attributed public data and labeled simulations. Each repository describes its inputs, the checks I used, and the limits of its conclusions. [Methods and standards](PORTFOLIO_STANDARDS.md) · [Glossary](docs/glossary.md) · [Sources](REFERENCES.md) · [Maintenance](MAINTENANCE.md)
