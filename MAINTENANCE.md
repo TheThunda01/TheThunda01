@@ -44,6 +44,23 @@ Lead with the Atlas comparison, then offer routes to the surveillance audit, the
 
 The featured reading path is Enzyme kinetics → GFP → MAPK. GFP is the current investigation; the reading order does not imply a data pipeline or a chronology of completed research. The intended pin order is Colombia Dengue Atlas, Surveillance Data Quality, EvidenceTrail, GFP, Pasilla Expression QC, and Enzyme Kinetics. Pasilla gives readers a route into the genomics work. GitHub manages these pins separately from the README.
 
+### Repository descriptions, demo links, and topics
+
+GitHub stores the fields on each repository’s About card separately from its README. When updating the featured projects, use the About settings on GitHub or run these commands from a GitHub CLI session signed in to the owner account.
+
+```bash
+gh repo edit TheThunda01/TheThunda01 --description "Research portfolio in infectious disease surveillance, genomic data quality, and computational biology."
+gh repo edit TheThunda01/colombia-dengue-atlas --add-topic dengue --add-topic colombia --add-topic epidemiology --add-topic public-health
+gh repo edit TheThunda01/surveillance-data-quality --add-topic public-health --add-topic epidemiology --add-topic data-quality --add-topic sqlite
+gh repo edit TheThunda01/evidencetrail --homepage https://thethunda01.github.io/evidencetrail/ --add-topic evidence-synthesis --add-topic data-quality --add-topic research-tools
+gh repo edit TheThunda01/gfp-active-learning --homepage https://thethunda01.github.io/gfp-active-learning/ --add-topic active-learning --add-topic machine-learning --add-topic computational-biology
+gh repo edit TheThunda01/pasilla-expression-qc --add-topic rna-seq --add-topic bioinformatics --add-topic quality-control
+gh repo edit TheThunda01/enzyme-kinetics-workbench --add-topic enzyme-kinetics --add-topic parameter-estimation --add-topic computational-biology
+gh repo edit TheThunda01/beyond-the-bug --description "A public chapter from Beyond the Bug on participation in global antimicrobial resistance surveillance." --add-topic antimicrobial-resistance --add-topic public-health --add-topic quarto
+```
+
+To update the six cards on the profile itself, open [the profile](https://github.com/TheThunda01), choose **Customize your pins**, select the projects listed above in the intended pin order, and save. Drag the cards into order if needed. [GitHub’s guide to profile pins](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile) · [GitHub CLI reference](https://cli.github.com/manual/gh_repo_edit)
+
 ### Rebuild the dengue chart
 
 The figure uses weekly counts for event 210 in 2019 from the [Atlas v1.1.0 weekly table](https://github.com/TheThunda01/colombia-dengue-atlas/blob/v1.1.0/data/processed/surveillance_weekly.csv). It shows missing weeks explicitly. To regenerate it, use the Atlas checkout alongside the profile repository and run the following command with Matplotlib installed.
