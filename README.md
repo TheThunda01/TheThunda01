@@ -38,4 +38,4 @@ In the first chapter of *Beyond the Bug*, I look at what happens to a global sur
 
 The [project guide](PROJECT_GUIDE.md) also covers my MAPK signaling simulation and Nature’s Perfume Lab, a visual introduction to plant aroma chemistry. [See what I’m investigating next](PORTFOLIO_PLAN.md)
 
-I developed these projects with AI assistance. I use attributed public data and labeled simulations. Each repository describes its inputs, the checks I used, and the limits of its conclusions. [Methods and standards](PORTFOLIO_STANDARDS.md) · [Glossary](docs/glossary.md) · [Sources](REFERENCES.md) · [Maintenance](MAINTENANCE.md)
+I use attributed public data and labeled simulations. Each repository describes its inputs, the checks I used, and the limits of its conclusions. [Methods and standards](PORTFOLIO_STANDARDS.md) · [Glossary](docs/glossary.md) · [Sources](REFERENCES.md) · [Maintenance](MAINTENANCE.md)
