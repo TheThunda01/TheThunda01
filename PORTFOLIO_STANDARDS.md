@@ -4,7 +4,7 @@ I want each project to be useful to someone who did not watch it being built. A 
 
 ## A familiar route through each project
 
-Every project README follows the same sequence:
+The fourteen projects in [the manifest](portfolio.json) follow the same seven sections. The public-health atlas and book use separate formats.
 
 1. **Why this project** — the problem, intended reader, and rationale.
 2. **What it does** — implemented behavior, with a clear boundary around future ideas.
@@ -54,7 +54,9 @@ A proposed extension should state what changes, why it matters, and how success 
 
 ## Checking consistency
 
-After cloning the project repositories listed in `portfolio.json` into one directory, run:
+To check all public default branches, run `python scripts/check_published_docs.py` with Python 3.12 and Git. The script prints each revision, checks the most recent editorial review and removes the temporary checkouts on exit. It only reads the downloaded files.
+
+For existing local checkouts in one directory, run this command from the profile repository.
 
 ```bash
 python scripts/check_portfolio_docs.py --root /path/to/cloned-repositories

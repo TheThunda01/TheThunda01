@@ -2,7 +2,7 @@
 
 The direction is **from biological measurements to better experiments**: examine the inputs, test what a model can support, and investigate which observation would help next. The GFP shortlist follow-up is complete. The next proposed investigation examines when simulated MAPK measurement selection loses its advantage.
 
-The [project guide](PROJECT_GUIDE.md) covers the fourteen demonstrations in this roadmap and the companion public-health atlas and book. Enzyme kinetics is the introduction, GFP is the current investigation, and MAPK is the next research direction. The supporting projects supply measurement checks, evaluation methods, evidence workflows, and an accessible visual example. They use different systems and do not form an integrated discovery pipeline.
+The [project guide](PROJECT_GUIDE.md) covers the fourteen demonstrations in this roadmap and the companion public-health atlas and book. Enzyme kinetics is the introduction, GFP is the completed sampling study, and MAPK is the next research direction. The supporting projects supply measurement checks, evaluation methods, evidence workflows, and an accessible visual example. They use different systems and do not form an integrated discovery pipeline.
 
 <a id="current-priority-depth-in-the-gfp-investigation"></a>
 
@@ -32,9 +32,9 @@ The groups below describe each project's role in the story, not a ranking of sci
 
 | Project | Implemented scope |
 | --- | --- |
-| [Enzyme kinetics workbench](https://github.com/TheThunda01/enzyme-kinetics-workbench) | Implemented: archived Puromycin data, Michaelis–Menten fits, apparent-parameter profiles, concentration-range sensitivity, and conditional mathematical information scenarios |
-| [GFP active learning](https://github.com/TheThunda01/gfp-active-learning) | Implemented: provenance-documented fluorescence subset, retrospective acquisition comparisons, separate sequence-shifted evaluation, and final-budget prediction checks |
-| [MAPK dynamics lab](https://github.com/TheThunda01/mapk-dynamics-lab) | Implemented: pinned MAPK model, numerical checks, finite-grid Bayesian updating, three virtual selection policies, and an off-grid stress case |
+| [Enzyme kinetics workbench](https://github.com/TheThunda01/enzyme-kinetics-workbench) | archived Puromycin data, Michaelis–Menten fits, apparent-parameter profiles, concentration-range sensitivity, and conditional mathematical information scenarios |
+| [GFP active learning](https://github.com/TheThunda01/gfp-active-learning) | provenance-documented fluorescence subset, retrospective acquisition comparisons, separate sequence-shifted evaluation, and final-budget prediction checks |
+| [MAPK dynamics lab](https://github.com/TheThunda01/mapk-dynamics-lab) | pinned MAPK model, numerical checks, finite-grid Bayesian updating, three virtual selection policies, and an off-grid stress case |
 
 <a id="measurements-and-statistical-validation"></a>
 
@@ -53,10 +53,10 @@ The groups below describe each project's role in the story, not a ranking of sci
 | Project | Implemented scope |
 | --- | --- |
 | [Cell-feature model validation](https://github.com/TheThunda01/cell-feature-model-validation) | Repeated nested CV, calibration, cross-fitted thresholds, preserved historical holdout results, and candidate-input/feature-declaration checks |
-| [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark) | Implemented: attributed solubility data, descriptors, identity/scaffold grouping, training-only model selection, and held-out prediction/error checks |
-| [Morphology transfer benchmark](https://github.com/TheThunda01/morphology-transfer-benchmark) | Implemented: raw LINCS profile subset, control normalization, explicit class-support exclusions, compound-held-out retrieval, and simple classification baselines |
-| [Protein structure evidence](https://github.com/TheThunda01/protein-structure-evidence) | Implemented: carbonic anhydrase II residue mapping, structure superposition, separate confidence and displacement summaries, zinc-site geometry, and checked coordinate exports |
-| [Yeast flux workbench](https://github.com/TheThunda01/yeast-flux-workbench) | Implemented: pinned Yeast-GEM model, six bound scenarios, selected flux variability, numerical diagnostics, and alternative-solver verification |
+| [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark) | attributed solubility data, descriptors, identity/scaffold grouping, training-only model selection, and held-out prediction/error checks |
+| [Morphology transfer benchmark](https://github.com/TheThunda01/morphology-transfer-benchmark) | raw LINCS profile subset, control normalization, explicit class-support exclusions, compound-held-out retrieval, and simple classification baselines |
+| [Protein structure evidence](https://github.com/TheThunda01/protein-structure-evidence) | carbonic anhydrase II residue mapping, structure superposition, separate confidence and displacement summaries, zinc-site geometry, and checked coordinate exports |
+| [Yeast flux workbench](https://github.com/TheThunda01/yeast-flux-workbench) | pinned Yeast-GEM model, six bound scenarios, selected flux variability, numerical diagnostics, and alternative-solver verification |
 
 ### Evidence and research workflows
 
@@ -69,13 +69,16 @@ The groups below describe each project's role in the story, not a ranking of sci
 
 | Project | Implemented scope |
 | --- | --- |
-| [Nature's Perfume Lab](https://github.com/TheThunda01/natures-perfume-lab) | Implemented: attributed terpene graphs, curated carbon correspondence, enzyme sequence comparison, structural coverage, and a reproducible molecular explorer |
+| [Nature's Perfume Lab](https://github.com/TheThunda01/natures-perfume-lab) | attributed terpene graphs, curated carbon correspondence, enzyme sequence comparison, structural coverage, and a reproducible molecular explorer |
 
 ## Later possibilities
 
 These options extend beyond the completed GFP comparison and the proposed MAPK study.
 
-- **A public-health bridge:** extend Surveillance with a worked question about denominator changes and reporting revisions. Observed summaries can use the captured real snapshot; unavailable historical releases must remain unknown or be represented by explicitly synthetic scenarios.
+- **How much did a published number change?** Compare the same 41 weeks in the October 20 CDC capture and a later compatible release. For each release, show pooled positivity for all 41 weeks and for the first 38. Separate changes in counts, availability and posting dates. The current capture alone supports only the within-release comparison.
+- **Can reviewers trace a decision across tools?** Export a blank EvidenceTrail table from a Review Compass plan. Use a synthetic example to check that a disagreement can be traced back to a specific field and page after export.
+- **How do readers interpret hatching?** In a small voluntary pilot with synthetic charts, compare hatching alone with direct labels. Record how often readers confuse a reported zero, a missing observation and an excluded week.
+- **When does age adjustment change a ranking?** Create an interactive example with two synthetic populations and a common age distribution. Show the weights and arithmetic for one reversal and one stable ranking.
 - **Stronger external evaluation:** assess compatible independent conditions or data for the systems and morphology studies before changing model complexity. Consider a documented R/Bioconductor analysis, sequence-tool scaling, and an independent walkthrough of the review tools.
 - **An experiment–model feedback loop:** develop a bounded question with suitable collaborators, a protocol, prospective measurements, and a validation plan. Current simulations and reanalyses do not supply that evidence.
 - **Longer-term applications:** explore host–pathogen research, drug discovery, and literature-support tools only with suitable endpoints, data governance, and validation. Structure, solubility, or morphology scores alone cannot establish therapeutic benefit; the current collection is not a completed host–pathogen investigation or a validated autonomous research system.

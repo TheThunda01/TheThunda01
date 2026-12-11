@@ -17,12 +17,11 @@ class ProfileNavigationTest(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertEqual(local_link_errors(ROOT / name), [])
 
-    def test_guide_links_to_each_manifest_project(self):
+    def test_guide_headings_link_directly_to_all_project_roots(self):
         manifest = json.loads((ROOT / "portfolio.json").read_text(encoding="utf-8"))
         guide = without_fences((ROOT / "PROJECT_GUIDE.md").read_text(encoding="utf-8"))
-        links = [urlsplit(url) for url in re.findall(r"\]\((https?://[^ )]+)\)", guide)]
-        paths = {tuple(link.path.strip("/").split("/")[:2]) for link in links
-                 if link.netloc == "github.com"}
-        for repo in manifest["repositories"]:
-            with self.subTest(repo=repo):
-                self.assertIn((manifest["owner"], repo), paths)
+        urls = re.findall(r"^### \[[^\]]+\]\((https://[^ )]+)\)$", guide, re.MULTILINE)
+        links = [urlsplit(url) for url in urls]
+        paths = [link.path.strip("/") for link in links if link.netloc == "github.com"]
+        projects = manifest["repositories"] + ["colombia-dengue-atlas", "beyond-the-bug"]
+        self.assertCountEqual(paths, [f"{manifest['owner']}/{name}" for name in projects])

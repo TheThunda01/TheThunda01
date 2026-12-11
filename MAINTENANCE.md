@@ -42,24 +42,11 @@ Use a fresh Windows checkout as well as Linux CI when changing byte-level input 
 
 Lead with the Atlas comparison, then offer routes to the surveillance audit, the reviewer demo, and the enzyme workbench. Link each featured result to its data. The complete inventory belongs in [PROJECT_GUIDE.md](PROJECT_GUIDE.md); implemented scope and future work belong in [PORTFOLIO_PLAN.md](PORTFOLIO_PLAN.md). Keep those pages and the profile pins aligned when a project's role changes.
 
-The featured reading path is Enzyme kinetics → GFP → MAPK. GFP is the current investigation; the reading order does not imply a data pipeline or a chronology of completed research. The intended pin order is Colombia Dengue Atlas, Surveillance Data Quality, EvidenceTrail, GFP, Pasilla Expression QC, and Enzyme Kinetics. Pasilla gives readers a route into the genomics work. GitHub manages these pins separately from the README.
+The modeling studies can be read in order from enzyme kinetics to the completed GFP study and then MAPK. They use separate datasets. The six featured repositories are the Colombia Dengue Atlas, Surveillance Data Quality, EvidenceTrail, GFP Active Learning, Enzyme Kinetics Workbench and MAPK Dynamics Lab. Review Compass is also linked directly from the profile’s research software row.
 
 ### Repository descriptions, demo links, and topics
 
-GitHub stores the fields on each repository’s About card separately from its README. When updating the featured projects, use the About settings on GitHub or run these commands from a GitHub CLI session signed in to the owner account.
-
-```bash
-gh repo edit TheThunda01/TheThunda01 --description "Research portfolio in infectious disease surveillance, genomic data quality, and computational biology."
-gh repo edit TheThunda01/colombia-dengue-atlas --add-topic dengue --add-topic colombia --add-topic epidemiology --add-topic public-health
-gh repo edit TheThunda01/surveillance-data-quality --add-topic public-health --add-topic epidemiology --add-topic data-quality --add-topic sqlite
-gh repo edit TheThunda01/evidencetrail --homepage https://thethunda01.github.io/evidencetrail/ --add-topic evidence-synthesis --add-topic data-quality --add-topic research-tools
-gh repo edit TheThunda01/gfp-active-learning --homepage https://thethunda01.github.io/gfp-active-learning/ --add-topic active-learning --add-topic machine-learning --add-topic computational-biology
-gh repo edit TheThunda01/pasilla-expression-qc --add-topic rna-seq --add-topic bioinformatics --add-topic quality-control
-gh repo edit TheThunda01/enzyme-kinetics-workbench --add-topic enzyme-kinetics --add-topic parameter-estimation --add-topic computational-biology
-gh repo edit TheThunda01/beyond-the-bug --homepage https://thethunda01.github.io/beyond-the-bug/ --description "A public chapter from Beyond the Bug on participation in global antimicrobial resistance surveillance." --add-topic antimicrobial-resistance --add-topic public-health --add-topic quarto
-```
-
-To update the six cards on the profile itself, open [the profile](https://github.com/TheThunda01), choose **Customize your pins**, select the projects listed above in the intended pin order, and save. Drag the cards into order if needed. [GitHub’s guide to profile pins](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile) · [GitHub CLI reference](https://cli.github.com/manual/gh_repo_edit)
+Keep each About description focused on what a visitor can use today. When a public demo exists, put it in the Website field and test the link from a signed-out browser. Use specific topics for the subject and methods. GitHub stores these fields separately from the README. [Repository settings](https://cli.github.com/manual/gh_repo_edit) · [Profile pins](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile)
 
 ### Rebuild the dengue chart
 
