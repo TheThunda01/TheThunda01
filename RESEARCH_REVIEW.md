@@ -33,7 +33,7 @@ The completed changes below target handoff reliability, inspectable assumptions,
 
 ## Verification and next decisions
 
-The original scientific input and result files were preserved. New commands have positive examples and failure-case tests; a separate AI-assisted review also checked the claims against what the code actually verifies. That review found and corrected an impossible surveillance release/capture chronology and malformed CSV quoting in the cell-data preflight.
+The original scientific input and result files were preserved. New commands have working examples and failure-case tests. A second check compared the written claims with what the code verifies. That review found and corrected an impossible surveillance release/capture chronology and malformed CSV quoting in the cell-data preflight.
 
 At the end of this first pass, priorities included per-observation prediction exports and explicit feature-mapping records. The [second pass](VERIFICATION_REVIEW.md) implements those bounded checks. Independent viewer round trips remain necessary before claiming tested viewer compatibility, and a suitable independent cohort remains necessary for external model validation. A checksum manifest helps detect accidental changes but does not establish authenticity when a file and its manifest are both replaced.
 

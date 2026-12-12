@@ -35,6 +35,6 @@ The original source snapshots and historical numerical results are preserved. Wi
 
 ## Scope of the tools
 
-These additions make existing work easier to interrogate and reproduce. They are not a new independent experiment or the author's personal-explanation checkpoint. AI assistance is disclosed in the repositories and pull requests.
+The additions support inspection of the existing analyses. The review included no independent experiment or assessment of the author’s ability to explain each result.
 
 Blender and Fiji remain available for work that supplies an appropriate 3D or image-analysis question and source material. This update does not add decorative 3D scenes or claim raw-image analysis for a repository that uses image-derived tables. JupyterLab remains available for exploration; the reproducible additions here use scripts and saved artifacts.

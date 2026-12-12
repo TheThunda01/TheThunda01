@@ -1,6 +1,6 @@
 # Keeping the projects useful
 
-The portfolio is most useful when its examples remain runnable and its claims remain tied to the evidence. I would maintain it through small, reviewable updates rather than promise that every new method belongs in every repository.
+Use the [project guide](PROJECT_GUIDE.md) to find the relevant result. When checking a claim, record the source revision, the calculation and any limits on reproducing it.
 
 ## When a problem is reported
 
@@ -10,9 +10,23 @@ Capture the project revision, command, dependency versions, input schema, expect
 
 Keep the previous reference outputs and source fingerprints. Rebuild in a clean environment, run the existing checks, and inspect differences in numerical results rather than assuming that a successful install proves equivalence. A source URL that now returns a different file is a new input revision, not a reason to silently replace the old checksum.
 
-## A suggested review cadence
+## Reproducing the archived model results
 
-This is a proposed manual cadence, not an automatic service or a promise of scheduled work.
+The three comparisons below used Python 3.12.16, NumPy 2.3.5 and scikit-learn 1.8.0 on macOS arm64. Each repository keeps the archived values and the original comparison tolerances. The cause of the platform differences remains unresolved.
+
+| Project | Passing workflow | What changed in the Apple Silicon rerun |
+| --- | --- | --- |
+| [GFP active learning](https://github.com/TheThunda01/gfp-active-learning/blob/main/README.md#quick-start) | [Linux](https://github.com/TheThunda01/gfp-active-learning/actions/runs/48928238949) | The first recorded error was 0.798622. The rerun gave 0.798732. The [first-batch replay](https://github.com/TheThunda01/gfp-active-learning/tree/main/experiments/shortlist_review) matched both selection orders for two of four seeds. |
+| [Cell-feature model validation](https://github.com/TheThunda01/cell-feature-model-validation/blob/main/docs/verification.md#platform-comparison) | [Linux](https://github.com/TheThunda01/cell-feature-model-validation/actions/runs/48930342603) | Sixteen values differed across three random forest tables. The six selected cutoffs and six holdout rows agreed. |
+| [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/docs/verification.md#platform-comparison) | [Linux and Windows](https://github.com/TheThunda01/molecular-solubility-benchmark/actions/runs/48929847281) | The saved predictions passed the score checks. A fresh fit produced different results for three of the six model and partition combinations. |
+
+When a comparison fails, keep the new output separate and report the differing rows. Checking the arithmetic in an existing file and reproducing it from a new fit answer different questions.
+
+## Automated checks and suggested manual reviews
+
+The [published guide workflow](.github/workflows/portfolio.yml) is scheduled for Mondays at 09:23 UTC. It can also run manually or when the files listed in the workflow change on `main`. It checks the [14 projects in the manifest](portfolio.json). The [documentation tests](.github/workflows/docs-checker.yml) run on pushes and pull requests.
+
+The following reviews are manual suggestions.
 
 | Trigger | Work to do | Record to keep |
 | --- | --- | --- |
@@ -31,7 +45,7 @@ The [project-specific practical-use guides](RESEARCH_REVIEW.md) contain the next
 
 ## Historical portfolio branch
 
-`portfolio/computational-biology-2026-10` preserves the early four-project layout. Those projects now have newer standalone repositories linked from the profile. Keep the branch as historical context; do not merge its older layout into the current profile. The current collection is defined by `portfolio.json`.
+`portfolio/computational-biology-2026-10` preserves the early four-project layout. Those projects now have newer standalone repositories linked from the profile. Keep the branch as historical context; do not merge its older layout into the current profile. The [project guide](PROJECT_GUIDE.md) lists the current collection, including the Atlas and book outside the [shared manifest](portfolio.json).
 
 ## Platform checks
 
@@ -40,9 +54,9 @@ Use a fresh Windows checkout as well as Linux CI when changing byte-level input 
 
 ## Portfolio navigation
 
-Lead with the Atlas comparison, then offer routes to the surveillance audit, the reviewer demo, and the enzyme workbench. Link each featured result to its data. The complete inventory belongs in [PROJECT_GUIDE.md](PROJECT_GUIDE.md); implemented scope and future work belong in [PORTFOLIO_PLAN.md](PORTFOLIO_PLAN.md). Keep those pages and the profile pins aligned when a project's role changes.
+Offer direct links to the Atlas comparison, the surveillance audit, the reviewer demo and the enzyme workbench. Link each featured result to its data. The complete inventory belongs in [PROJECT_GUIDE.md](PROJECT_GUIDE.md); implemented scope and future work belong in [PORTFOLIO_PLAN.md](PORTFOLIO_PLAN.md). Keep those pages and the profile pins aligned when a project's role changes.
 
-The modeling studies can be read in order from enzyme kinetics to the completed GFP study and then MAPK. They use separate datasets. The six featured repositories are the Colombia Dengue Atlas, Surveillance Data Quality, EvidenceTrail, GFP Active Learning, Enzyme Kinetics Workbench and MAPK Dynamics Lab. Review Compass is also linked directly from the profile’s research software row.
+The modeling studies can be read in order from enzyme kinetics to the completed GFP study and then MAPK. They use separate datasets. Review Compass has a sample plan linked from the profile’s research software section.
 
 ### Repository descriptions, demo links, and topics
 

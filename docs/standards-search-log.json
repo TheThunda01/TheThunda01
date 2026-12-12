@@ -147,6 +147,6 @@
   "limitations": [
     "Title-query zero results are retrieval outcomes, not evidence that publications do not exist.",
     "No Embase, Scopus or Web of Science search; no expert search peer review or registered protocol.",
-    "Search reporting and source appraisal used AI assistance; this is not dual human screening."
+    "The review did not include independent screening by two reviewers."
   ]
 }

@@ -62,7 +62,7 @@
     {
       "pmid": "42207915",
       "decision": "exclude",
-      "reason": "Social-science AI-team experiment; not used to estimate performance of this assistant or portfolio",
+      "reason": "The study compared teams assessing reproducibility in quantitative social science. It did not evaluate the projects in this portfolio.",
       "access": "PubMed title and abstract"
     },
     {

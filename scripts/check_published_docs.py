@@ -6,6 +6,11 @@ import subprocess
 import sys
 import tempfile
 
+try:
+    from .editorial_checks import project_link_errors
+except ImportError:  # Run directly from the command line.
+    from editorial_checks import project_link_errors
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -22,8 +27,15 @@ def main():
                             f"https://github.com/{owner}/{name}.git", str(target)], check=True)
             revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=target, text=True)
             print(name, revision.strip(), flush=True)
-        return subprocess.call([sys.executable, str(ROOT / "scripts/check_portfolio_docs.py"),
-                                "--root", directory, "--editorial-review", "latest"])
+        projects = {name: Path(directory) / name for name in manifest["repositories"]}
+        errors = []
+        for page in ("README.md", "PROJECT_GUIDE.md", "PORTFOLIO_PLAN.md", "MAINTENANCE.md"):
+            errors.extend(project_link_errors(ROOT / page, owner, projects))
+        for error in errors:
+            print(error, file=sys.stderr)
+        status = subprocess.call([sys.executable, str(ROOT / "scripts/check_portfolio_docs.py"),
+                                  "--root", directory, "--editorial-review", "latest"])
+        return status or int(bool(errors))
 
 
 if __name__ == "__main__":
