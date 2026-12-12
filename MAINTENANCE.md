@@ -12,15 +12,44 @@ Keep the previous reference outputs and source fingerprints. Rebuild in a clean 
 
 ## Reproducing the archived model results
 
-The three comparisons below used Python 3.12.16, NumPy 2.3.5 and scikit-learn 1.8.0 on macOS arm64. Each repository keeps the archived values and the original comparison tolerances. The cause of the platform differences remains unresolved.
+The standard Mac install and a source build of the same scikit-learn release gave different results. **All three projects reproduced their archived numerical summaries on this Mac with floating-point contraction disabled.** The solubility comparison also needed the recorded validation folds. The original data, scores and tolerances are unchanged.
 
-| Project | Passing workflow | What changed in the Apple Silicon rerun |
+| Project | Standard install on Apple Silicon | Reproduction using the checked setup |
 | --- | --- | --- |
-| [GFP active learning](https://github.com/TheThunda01/gfp-active-learning/blob/main/README.md#quick-start) | [Linux](https://github.com/TheThunda01/gfp-active-learning/actions/runs/48928238949) | The first recorded error was 0.798622. The rerun gave 0.798732. The [first-batch replay](https://github.com/TheThunda01/gfp-active-learning/tree/main/experiments/shortlist_review) matched both selection orders for two of four seeds. |
-| [Cell-feature model validation](https://github.com/TheThunda01/cell-feature-model-validation/blob/main/docs/verification.md#platform-comparison) | [Linux](https://github.com/TheThunda01/cell-feature-model-validation/actions/runs/48930342603) | Sixteen values differed across three random forest tables. The six selected cutoffs and six holdout rows agreed. |
-| [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/docs/verification.md#platform-comparison) | [Linux and Windows](https://github.com/TheThunda01/molecular-solubility-benchmark/actions/runs/48929847281) | The saved predictions passed the score checks. A fresh fit produced different results for three of the six model and partition combinations. |
+| [GFP active learning](https://github.com/TheThunda01/gfp-active-learning/blob/main/README.md#quick-start) | The first curve error was 0.798732. The [shortlist audit](https://github.com/TheThunda01/gfp-active-learning/tree/main/experiments/shortlist_review) matched both archived orders for two of four seeds. | The first error was 0.798622. Six CSVs matched, the 9,600 final predictions passed the 16-row metric check and the first selection orders matched for all four seeds. |
+| [Cell-feature model validation](https://github.com/TheThunda01/cell-feature-model-validation/blob/main/docs/verification.md#platform-comparison) | Sixteen values differed across three random forest tables. The six selected cutoffs and six holdout rows agreed. | Nine CSV tables and two JSON files matched within tolerance. All 49 unit tests passed. |
+| [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/docs/verification.md#platform-comparison) | The saved predictions passed arithmetic checks. Fresh fits differed for three of the six model and partition combinations. | With the recorded folds, all 16 training candidates, all six final score rows and the selected parameters matched. Regenerated folds still changed the scaffold ridge result. |
 
-When a comparison fails, keep the new output separate and report the differing rows. Checking the arithmetic in an existing file and reproducing it from a new fit answer different questions.
+### Tested Mac setup
+
+These checks used macOS arm64, Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and scikit-learn 1.8.0. The machine had Apple Clang 21.0.0 and uv 0.13.14. Two isolated builds used the same [scikit-learn source release](https://pypi.org/project/scikit-learn/1.8.0/#files) with `-ffp-contract=on` or `-ffp-contract=off` for C and C++. The first reproduced the observed random forest differences. The second matched the archived forest results. A new installation with the setting disabled repeated the successful comparisons.
+
+[Clang’s floating-point options](https://clang.llvm.org/docs/UsersManual.html) control whether arithmetic operations can be fused, which can change intermediate rounding. The comparison establishes sensitivity to this setting on the tested machine. It does not identify the original wheel’s compiler options, establish which rounding is preferable or guarantee results on other systems.
+
+To repeat the check on a Mac with a working C and C++ toolchain and [uv](https://docs.astral.sh/uv/reference/cli/), start in a fresh checkout of the project with no existing `.venv`. The flags apply to the build command only. Using a prebuilt scikit-learn package skips this compilation step.
+
+```sh
+uv venv --python 3.12.16 .venv
+CFLAGS="-ffp-contract=off" CXXFLAGS="-ffp-contract=off" \
+  uv pip install --python .venv/bin/python --no-cache \
+  --no-binary scikit-learn -Ccompile-args=-j3 -r requirements.txt
+uv pip check --python .venv/bin/python
+source .venv/bin/activate
+python -m unittest discover -s tests -v
+```
+
+Use the full comparison commands in the [GFP](https://github.com/TheThunda01/gfp-active-learning#quick-start) or [cell-feature](https://github.com/TheThunda01/cell-feature-model-validation#quick-start) guide. For solubility, test whether the environment regenerates the original folds, then check the archived design separately.
+
+```sh
+python scripts/check_reproduction.py --require-regenerated-folds
+python scripts/check_reproduction.py --recorded-folds
+```
+
+The first command requires an exact match on independently regenerated folds as well as a complete recorded replay. On this Mac, 67 of 902 scaffold training rows moved to another fold and ridge selected 100 instead of 10. The second verifies and reuses the [original assignment rows](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/audit/assignments.csv) before recomputing the search and fitting the models. The outer test rows stayed fixed.
+
+This distinction also mattered on GitHub. One [Linux run](https://github.com/TheThunda01/molecular-solubility-benchmark/actions/runs/48938119086/job/150516280470) regenerated every fold. In later [Linux](https://github.com/TheThunda01/molecular-solubility-benchmark/actions/runs/48938431081/job/150517291178) and [Windows](https://github.com/TheThunda01/molecular-solubility-benchmark/actions/runs/48938431081/job/150517291060) jobs, all five identity-grouped validation sets changed but the selected settings and test scores still matched. Both jobs passed the complete recorded replay. The operating system label alone cannot predict which validation rows a new installation will generate.
+
+Keep any failed comparison alongside the successful one. Checking saved predictions, replaying a fixed validation design and reconstructing the design from scratch answer different questions.
 
 ## Automated checks and suggested manual reviews
 
