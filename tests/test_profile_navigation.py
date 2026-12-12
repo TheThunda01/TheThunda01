@@ -6,15 +6,33 @@ import unittest
 from urllib.parse import urlsplit
 import re
 
-from scripts.editorial_checks import local_link_errors, project_link_errors, without_fences
+from scripts.editorial_checks import heading_ids, local_link_errors, project_link_errors, without_fences
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class ProfileNavigationTest(unittest.TestCase):
+    def test_short_or_decorated_fences_do_not_close_a_longer_example(self):
+        for mark in ("`", "~"):
+            with self.subTest(mark=mark):
+                snippet = "\n".join((
+                    "## Start", mark * 4 + "md", mark * 3,
+                    "[Example](missing.md)", mark * 4 + "text", "## Example",
+                    mark * 5 + "  ", "## Finish",
+                ))
+                self.assertEqual(without_fences(snippet), "## Start\n## Finish")
+
+    def test_a_code_sample_cannot_supply_an_anchor(self):
+        text = '~~~html\n<a id="demo"></a>\n~~~\n<a id="live"></a>\n'
+        self.assertEqual(heading_ids(text), {"live"})
+
+    def test_numbered_heading_cannot_steal_another_heading_link(self):
+        text = "## Results\n\n## Results-1\n\n## Results\n\n## Results-1"
+        self.assertEqual(heading_ids(text), {"results", "results-1", "results-2", "results-1-1"})
+
     def test_landing_pages_have_working_local_links(self):
         for name in ("README.md", "PROJECT_GUIDE.md", "PORTFOLIO_PLAN.md",
-                     "PORTFOLIO_STANDARDS.md", "MAINTENANCE.md"):
+                     "PORTFOLIO_STANDARDS.md", "MAINTENANCE.md", "REFERENCES.md"):
             with self.subTest(page=name):
                 self.assertEqual(local_link_errors(ROOT / name), [])
 

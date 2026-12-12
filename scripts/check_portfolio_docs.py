@@ -26,18 +26,21 @@ SEARCH_KEYS = {"search_date", "scope", "inclusion_criteria", "exclusion_criteria
 
 def without_fences(text: str) -> str:
     """Ignore code examples while checking Markdown headings and links."""
-    lines, fence = [], None
+    lines = []
+    closing = None
     for line in text.splitlines():
-        match = re.match(r"^\s*(`{3,}|~{3,})", line)
-        if match:
-            token = match.group(1)
-            if fence is None:
-                fence = token[0]
-            elif token[0] == fence:
-                fence = None
+        if closing is not None:
+            if closing.fullmatch(line):
+                closing = None
             continue
-        if fence is None:
-            lines.append(line)
+        opening = re.fullmatch(r" {0,3}(`{3,}|~{3,})(.*)", line)
+        if opening:
+            marker, info = opening.groups()
+            if marker[0] == "~" or "`" not in info:
+                # A shorter marker inside an example belongs to the example.
+                closing = re.compile(r" {0,3}" + marker[0] + "{%d,}" % len(marker) + r"[ \t]*")
+                continue
+        lines.append(line)
     return "\n".join(lines)
 
 

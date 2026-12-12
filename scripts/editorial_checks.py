@@ -20,15 +20,22 @@ FIELDS = {"id", "source_type", "title", "authors", "year", "url", "checked_on",
 
 def heading_ids(text: str) -> set[str]:
     """Approximate GitHub heading slugs for ordinary authored Markdown headings."""
-    seen: dict[str, int] = {}
+    text = without_fences(text)
     result = set()
-    for title in re.findall(r"^#{1,6}\s+(.+?)\s*#*\s*$", without_fences(text), re.MULTILINE):
+    next_number: dict[str, int] = {}
+    for title in re.findall(r"^ {0,3}#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$", text, re.MULTILINE):
         title = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", title)
         title = re.sub(r"<[^>]+>", "", title).lower().strip()
         slug = re.sub(r"[^\w\- ]", "", title).replace(" ", "-")
-        suffix = seen.get(slug, 0)
-        seen[slug] = suffix + 1
-        result.add(slug if suffix == 0 else f"{slug}-{suffix}")
+        # A previous heading may already use a numbered suffix literally.
+        candidate = slug
+        number = next_number.get(slug, 1)
+        while candidate in result:
+            candidate = f"{slug}-{number}"
+            number += 1
+        next_number[slug] = number
+        result.add(candidate)
+    # Explicit anchors do not participate in GitHub's heading numbering.
     result.update(re.findall(r'<(?:a|h[1-6])\b[^>]*(?:id|name)=["\']([^"\']+)', text, re.I))
     return result
 
