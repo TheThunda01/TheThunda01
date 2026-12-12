@@ -27,7 +27,7 @@ These definitions explain how terms are used in this collection. Each project's 
 
 | Term | Meaning here |
 | --- | --- |
-| AI, machine learning, LLM | Artificial intelligence; machine learning fits patterns from data; a large language model generates or evaluates language using learned patterns. No current project is a validated autonomous scientist. |
+| Machine learning | A method of fitting patterns from data. A model’s performance on the records it used for fitting can differ from its performance on other records. |
 | Mechanistic model | A mathematical model whose relationships represent a proposed process. Its fit does not prove the process is correct. |
 | Parameter, hypothesis | A quantity that specifies a model; a proposed explanation or, in the MAPK grid, one candidate parameter combination. |
 | Identifiability | Whether available observations can distinguish parameters or explanations under the assumed model. |

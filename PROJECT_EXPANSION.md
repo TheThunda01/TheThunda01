@@ -1,6 +1,6 @@
 # From molecular examples to systems and cellular responses
 
-The latest three projects add coupled metabolic networks, time-dependent signaling, and cellular morphology to the portfolio. Each has an executable analysis, public inputs with reuse terms, worked results, biological explanations, and repeatable checks. This page describes their implemented scope as of 20 October 2026.
+Three additions to the October 2026 collection brought coupled metabolic networks, time-dependent signaling, and cellular morphology to the portfolio. Each has an executable analysis, public inputs with reuse terms, worked results, biological explanations, and repeatable checks. This page describes their implemented scope as of 20 October 2026.
 
 My aim is to connect biological measurements, mechanistic models, and statistical learning in ways I can explain and reproduce. These projects use different systems. They do not report laboratory experiments that I conducted or form one experimentally validated discovery pipeline.
 
@@ -57,4 +57,4 @@ A useful next step would use an external experiment or batch with compatible con
 
 The [project guide](PROJECT_GUIDE.md) explains the biology and rationale across the collection. Each new repository includes a dated, bounded literature search, practical-use guide, input provenance, limitations, and further work. These records support traceability; they are not exhaustive systematic reviews. Earlier [research](RESEARCH_REVIEW.md) and [verification](VERIFICATION_REVIEW.md) records retain their original ten-project scope.
 
-The [roadmap](PORTFOLIO_PLAN.md) keeps future wet-lab collaboration, host–pathogen research, and evidence-aware agents separate from current capabilities. All three additions were developed with AI assistance. Reproducing and explaining their assumptions is part of the work, not something a passing test can replace.
+The [roadmap](PORTFOLIO_PLAN.md) keeps future wet-lab collaboration, host–pathogen research, and evidence-aware agents separate from current capabilities. The [current guide](PROJECT_GUIDE.md) lists later additions. The [validation notes](MAINTENANCE.md#reproducing-the-archived-model-results) distinguish archived results from fresh reruns.

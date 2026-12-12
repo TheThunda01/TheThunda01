@@ -1,6 +1,6 @@
 # A shared standard for the portfolio
 
-I want each project to be useful to someone who did not watch it being built. A reader should be able to understand the question, run a small example, trace the inputs, and see where the answer stops being reliable. Consistent documentation helps with that; identical scientific claims would not.
+Each project should give a new reader enough information to understand the question, run a small example, trace the inputs and judge how far the evidence goes.
 
 ## A familiar route through each project
 
@@ -42,9 +42,9 @@ The writing approach draws on *Writing in the Sciences*, Units 1–7, supplied f
 - Name the actor when it helps: the script checks inputs, the model predicts a value, or the reviewer records a decision. Use precise verbs and keep the subject close to its verb.
 - Cut repetition, empty qualifiers, and unnecessary jargon. Define technical terms where readers first need them, and use parallel wording for comparable methods or options.
 - Explain metrics, units, denominators, and uncertainty beside the results. Summarize the pattern without repeating every table entry.
-- Preserve the strength of the evidence. Editing must not turn association into causation, an exploratory result into validation, or a future goal into an accomplishment. Retain source attribution and AI-assistance disclosure.
+- Preserve the strength of the evidence. Editing must not turn association into causation, an exploratory result into validation, or a future goal into an accomplishment. Preserve author credits, source links, license terms and the limits of each review.
 
-These principles guide revision, not a word-count target or a ban on passive voice. Keep procedural detail needed to reproduce the work. The [writing review](docs/writing-review-2026-10-26.md) records how they were applied to the current documentation.
+These principles guide revision, not a word-count target or a ban on passive voice. Keep procedural detail needed to reproduce the work. The [writing review](docs/writing-review-2026-10-26.md) describes the changes made in October 2026.
 
 ## Moving toward professional use
 
@@ -54,7 +54,9 @@ A proposed extension should state what changes, why it matters, and how success 
 
 ## Checking consistency
 
-To check all public default branches, run `python scripts/check_published_docs.py` with Python 3.12 and Git. The script prints each revision, checks the most recent editorial review and removes the temporary checkouts on exit. It only reads the downloaded files.
+To check the public default branches of the 14 projects in [the manifest](portfolio.json), run `python scripts/check_published_docs.py` with Python 3.12 and Git. The script prints each revision, checks the most recent editorial review and removes temporary checkouts on exit. It reads the downloaded files without running project code.
+
+The [link check](scripts/editorial_checks.py) also follows links from the profile, project guide, roadmap and maintenance guide into those checkouts. It checks repository home pages, `main` files and directories, and ordinary Markdown headings. Older revisions, the two companion projects, workflow runs and external websites require separate verification.
 
 For existing local checkouts in one directory, run this command from the profile repository.
 

@@ -1,28 +1,26 @@
-# Find your way through the portfolio
+# Project guide
 
-Choose a question below. Each project title opens the repository with its quick start, sources and limitations. The link beside each finding takes you straight to the evidence.
+Choose a question or open a project by name. Each title links to its repository. The links below it lead to the relevant tables, guides or interactive examples.
 
 ## Choose a starting point
 
-| Interest | Start with | Then try |
-| --- | --- | --- |
-| Public health | [Read a dengue map](#colombia-dengue-surveillance-atlas) | [Check a CDC denominator](#surveillance-data-quality) |
-| Modeling | [Compare enzyme curves](#enzyme-kinetics-workbench) | [Inspect a prediction](#gfp-active-learning) and [a simulation](#mapk-dynamics-lab) |
-| Research software | [Find a missing source](#evidencetrail) | [Read a sample review plan](#review-compass) |
-| Data quality | [Inspect a file check](#sequence-quality-toolkit) | [See which sample changes a plot](#pasilla-expression-qc) |
-| Visual explanations | [Explore plant aromas](#natures-perfume-lab) | [Compare two structures](#protein-structure-evidence) |
+- **Public health** · [Read a dengue map](#colombia-dengue-surveillance-atlas), then [check the test counts behind a percentage](#surveillance-data-quality).
+- **Modeling** · [Compare enzyme curves](#enzyme-kinetics-workbench), [inspect a prediction](#gfp-active-learning) or [check a simulation](#mapk-dynamics-lab).
+- **Research software** · [Plan an evidence review](#review-compass) and [find a missing source](#evidencetrail).
+- **Data quality** · [Read a sample quality report](#sequence-quality-toolkit) or [find the sample that changes a plot most](#pasilla-expression-qc).
+- **Visual explanations** · [Explore plant aromas](#natures-perfume-lab) or [compare two protein structures](#protein-structure-evidence).
 
-The fourteen research demonstrations share a [documentation standard](PORTFOLIO_STANDARDS.md). The Atlas and book are companion projects. [Roadmap](PORTFOLIO_PLAN.md) · [Glossary](docs/glossary.md) · [Assumptions](docs/assumptions.md)
+The [14 research demonstrations](portfolio.json) share a [documentation standard](PORTFOLIO_STANDARDS.md). The Atlas and book are companion projects. [Roadmap](PORTFOLIO_PLAN.md) · [Glossary](docs/glossary.md) · [Reproduction notes](MAINTENANCE.md#reproducing-the-archived-model-results)
 
 ## Public-health atlas and book
 
 ### [Colombia Dengue Surveillance Atlas](https://github.com/TheThunda01/colombia-dengue-atlas)
 
-Antioquia recorded 4,980 dengue cases across all 52 weeks of 2019. The same source contains no records for Bogotá. The map uses hatching to show that Bogotá’s count is unknown. [View Antioquia](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Compare Bogotá](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Guía en español](https://thethunda01.github.io/colombia-dengue-atlas/es.html)
+The [weekly table](https://github.com/TheThunda01/colombia-dengue-atlas/blob/v1.1.0/data/processed/surveillance_weekly.csv) records 4,980 dengue cases for event 210 in Antioquia across 52 weeks in 2019. Bogotá has no source rows for those weeks. Hatching marks its count as unknown. [View Antioquia](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=cases) · [Compare Bogotá](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=cases) · [Guía en español](https://thethunda01.github.io/colombia-dengue-atlas/es.html)
 
 ### [Beyond the Bug](https://github.com/TheThunda01/beyond-the-bug)
 
-The number of countries reporting to the World Health Organization’s antimicrobial resistance surveillance system rose from 25 to 104 between 2016 and 2023. What can participation tell us about resistance itself? This preview contains the first chapter. [Read “Who contributed to the count?”](https://thethunda01.github.io/beyond-the-bug/chapters/reporting.html)
+The [World Health Organization](https://www.who.int/news/item/13-10-2025-who-warns-of-widespread-resistance-to-common-antibiotics-worldwide) reported that 25 countries contributed antimicrobial resistance surveillance data in 2016 and 104 in 2023. What can a change in participation tell us about resistance? [Read the opening chapter](https://thethunda01.github.io/beyond-the-bug/chapters/reporting.html) · [Download the counts](https://thethunda01.github.io/beyond-the-bug/data/glass-participation.csv)
 
 <a id="current-learning-investigation-gfp"></a>
 <a id="current-investigation-gfp"></a>
@@ -33,29 +31,29 @@ These studies ask what measurements can tell us about a fitted curve, a predicti
 
 ### [Enzyme kinetics workbench](https://github.com/TheThunda01/enzyme-kinetics-workbench)
 
-The estimated maximum rate for the treated group fell from 212.68 to 174.50 counts/min/min when the fit used only the lower concentrations. The archived observations show how much the measured range matters. [Compare the fitted curves](https://github.com/TheThunda01/enzyme-kinetics-workbench/blob/main/docs/profile-explorer.md)
+Using six observations at lower concentrations instead of all twelve lowered the treated group’s [estimated maximum rate](https://github.com/TheThunda01/enzyme-kinetics-workbench/blob/main/results/parameter_estimates.csv) from 212.68 to 174.50 counts/min/min. Those are the units in [R’s Puromycin data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html). [Compare the fitted curves](https://github.com/TheThunda01/enzyme-kinetics-workbench/blob/main/docs/profile-explorer.md)
 
 ### [GFP active learning](https://github.com/TheThunda01/gfp-active-learning)
 
-In the completed green fluorescent protein study, the combined selection rule helped more on nearby variants on average, contrary to my prediction. Four runs reused the same evaluation data. The [shortlist follow-up](https://github.com/TheThunda01/gfp-active-learning/tree/main/experiments/shortlist_review) shows which choices survived the first screen. [Compare the four rules](https://thethunda01.github.io/gfp-active-learning/)
+On the [four archived runs](https://github.com/TheThunda01/gfp-active-learning/blob/4b27c32047288e32a647e2e8b411f3b272d6113c/experiments/uncertainty_ablation/results/distance_benefit_contrast.csv), the combined sampling rule reduced error more on nearby green fluorescent protein (GFP) variants on average, relative to random sampling. A separate [first-batch comparison](https://github.com/TheThunda01/gfp-active-learning/blob/main/experiments/shortlist_review/results/seed_comparison.csv) asks which records survived the initial screen. [Explore run 47](https://thethunda01.github.io/gfp-active-learning/#evaluation=distant_test&sample=47) · [Read the replay limits](https://github.com/TheThunda01/gfp-active-learning/tree/main/experiments/shortlist_review)
 
 ### [MAPK dynamics lab](https://github.com/TheThunda01/mapk-dynamics-lab)
 
-Which simulated observations help distinguish possible explanations for a signaling pattern? Compare three schedules, then see what happens when the true setting lies between the model’s candidate values. The [next proposed study](PORTFOLIO_PLAN.md#next-direction-mapk-measurement-selection) asks when the advantage disappears. [See the simulation results](https://github.com/TheThunda01/mapk-dynamics-lab/blob/main/README.md#example-results)
+Three schedules compete to predict a simulated signaling curve. The variance-guided rule had the lowest final error in 19 of 20 runs on the model grid and four of six repeats at one point between grid values. [Inspect the exceptions](https://github.com/TheThunda01/mapk-dynamics-lab#when-did-the-fixed-schedule-do-better) · [Proposed follow-up](PORTFOLIO_PLAN.md#next-direction-mapk-measurement-selection)
 
 ## Measurement foundations
 
 ### [Surveillance data quality](https://github.com/TheThunda01/surveillance-data-quality)
 
-Leaving out three weeks changed pooled positivity by 0.187 percentage points. Both estimates use the same CDC release. Comparing revisions would take another release. [Inspect the denominators](https://github.com/TheThunda01/surveillance-data-quality/blob/main/results_public/report.md)
+Excluding the last three weeks of one CDC extract raised pooled test positivity for human metapneumovirus from 3.078% to 3.265%. The comparison uses one release, so it cannot establish which reports arrived late. [Check the counts](https://github.com/TheThunda01/surveillance-data-quality#why-the-percentage-went-up)
 
 ### [Sequence Quality Toolkit](https://github.com/TheThunda01/sequence-quality-toolkit)
 
-How many records contribute to a quality score at each position? The synthetic example shows how unequal lengths affect the denominator. [Read the sample report](https://github.com/TheThunda01/sequence-quality-toolkit/blob/main/reports/fastq_synthetic/report.md)
+The [public example](https://github.com/TheThunda01/sequence-quality-toolkit/blob/main/reports/fastq_public/report.md) has two `N` symbols in 51,000 positions. The [synthetic example](https://github.com/TheThunda01/sequence-quality-toolkit/blob/main/docs/quality-visualization.md) shows why the number of reads contributing to a score can vary by position.
 
 ### [Pasilla expression QC](https://github.com/TheThunda01/pasilla-expression-qc)
 
-Using the package labels, omitting the only treated single-read library changed the plot most under both normalization methods. A source-label discrepancy remains unresolved. [See the seven comparisons](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/README.md)
+Omitting `treated1` changed the sample plot most under both normalization methods. The [archive totals](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/data/README.md#what-the-archive-totals-establish) match all three single-read libraries. The four paired totals remain unresolved. [See the seven comparisons](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/results/leave_one_out_stability.csv)
 
 <a id="mechanistic-and-systems-modeling"></a>
 <a id="molecular-and-cellular-learning"></a>
@@ -64,7 +62,7 @@ Using the package labels, omitting the only treated single-read library changed 
 
 ### [Cell-feature model validation](https://github.com/TheThunda01/cell-feature-model-validation)
 
-Lowering a classifier’s cutoff added one false alarm and caught no additional malignant record in 114 previously examined cases. This is an educational example of the tradeoff. [Compare the cutoffs](https://github.com/TheThunda01/cell-feature-model-validation/blob/main/results/holdout_thresholds.csv)
+In the [archived logistic regression comparison](https://github.com/TheThunda01/cell-feature-model-validation/blob/main/results/holdout_thresholds.csv), a cutoff of 0.35 flagged one more benign record than 0.50. Both cutoffs detected 41 of 42 malignant records in the same 114 previously examined cases. [Evaluation limits](https://github.com/TheThunda01/cell-feature-model-validation#why-this-project)
 
 ### [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark)
 
@@ -76,11 +74,11 @@ The closest eligible match shared the annotated mechanism for 8 of 14 queries. T
 
 ### [Protein structure evidence](https://github.com/TheThunda01/protein-structure-evidence)
 
-An overall deviation of 0.531 Å coexists with a 6.499 Å difference at one position. The measurements describe different levels of structural agreement. [Inspect position 3](https://github.com/TheThunda01/protein-structure-evidence/blob/main/results/residue_comparison.csv)
+Position 3 accounts for 58% of the sum of squared distances across 258 matched positions. The root-mean-square deviation over all pairs is 0.531 Å. [Trace the calculation](https://github.com/TheThunda01/protein-structure-evidence/blob/main/docs/methods.md#how-much-does-position-3-contribute)
 
 ### [Yeast flux workbench](https://github.com/TheThunda01/yeast-flux-workbench)
 
-One of six scenarios has no feasible solution. Its blank growth estimate means that the model could not meet all the constraints. [Compare the six statuses](https://github.com/TheThunda01/yeast-flux-workbench/blob/main/results/scenarios.csv)
+Five scenarios have numerical optima. The sixth is infeasible. Its growth value is blank. [Compare a zero input, a blank result and a range that was never requested](https://github.com/TheThunda01/yeast-flux-workbench#how-to-read-a-zero-a-blank-and-an-omitted-range).
 
 ## Evidence and research workflows
 
@@ -88,11 +86,11 @@ The two tools address different stages of a review. They currently work independ
 
 ### [EvidenceTrail](https://github.com/TheThunda01/evidencetrail)
 
-Choose **Load demo** under **Audit a table** and inspect row 6. The 20 synthetic rows contain five planted issues. Two reviewer tables let you trace disagreements separately. [Try the browser demo](https://thethunda01.github.io/evidencetrail/)
+[Open the demo](https://thethunda01.github.io/evidencetrail/) and choose **Run demo audit**. Row 6 has no source location. The [20 synthetic rows](https://github.com/TheThunda01/evidencetrail/blob/main/examples/demo_records.csv) include five planted issues. Separate reviewer tables let you trace disagreements.
 
 ### [Review Compass](https://github.com/TheThunda01/review-compass)
 
-Inspect a review question, eligibility rules and a draft search together. Keyword cues help readers check a record, while the reviewer decides whether it belongs. [Read a synthetic plan](https://github.com/TheThunda01/review-compass/blob/main/examples/sample-plan.md)
+Start with a review question about food insecurity among college students. Compare the eligibility criteria with a draft search, then decide whether a keyword match answers the question. [Read the sample plan](https://github.com/TheThunda01/review-compass/blob/main/examples/sample-plan.md) · [Open the planner locally](https://github.com/TheThunda01/review-compass#quick-start)
 
 ## A visual introduction
 
@@ -104,4 +102,4 @@ Follow one carbon label as the explorer switches between a ring and an open chai
 
 ## Sources and review history
 
-Each core project links to its biology and concepts guide in the README. The [maintenance guide](MAINTENANCE.md#review-records) links dated reviews. See the [references](REFERENCES.md) and [source audit](docs/reference-audit.json) for the evidence behind the shared standards.
+The [maintenance guide](MAINTENANCE.md#review-records) links to dated reviews. The [references](REFERENCES.md) and [source audit](docs/reference-audit.json) document the evidence behind the shared standards. Each study describes its own inputs and limitations.

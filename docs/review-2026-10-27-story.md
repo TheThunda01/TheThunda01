@@ -13,7 +13,7 @@ The portfolio now leads with **From biological measurements to better experiment
 
 ## Evidence boundaries
 
-The featured path is conceptual. These projects use different systems and datasets and do not constitute an integrated experimental pipeline. AI assistance remains disclosed. The editorial reorganization does not establish new biological findings, prospective validation, or independent expertise.
+The featured path is conceptual. These projects use different systems and datasets and do not constitute an integrated experimental pipeline. The editorial reorganization does not establish new biological findings, prospective validation, or independent expertise.
 
 ## Checking the reorganization
 

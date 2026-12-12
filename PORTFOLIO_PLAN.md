@@ -8,19 +8,19 @@ The [project guide](PROJECT_GUIDE.md) covers the fourteen demonstrations in this
 
 ## Completed GFP shortlist investigation
 
-**Completed:** The [four-policy ablation](https://github.com/TheThunda01/gfp-active-learning/blob/main/experiments/uncertainty_ablation/README.md) compares selection rules using matched starting sets and budgets. Across four seeds, diversity-only had the lowest mean distant error and uncertainty-only the lowest mean local error. The combined policy did not support the prediction that it would help most at distance. These are exploratory findings on reused public outcomes.
+The [four-policy ablation](https://github.com/TheThunda01/gfp-active-learning/blob/main/experiments/uncertainty_ablation/README.md) compares selection rules using matched starting sets and budgets. Across four seeds, diversity-only had the lowest mean distant error and uncertainty-only the lowest mean local error. The combined policy did not support the prediction that it would help most at distance. These are exploratory findings on reused public outcomes.
 
-The [shortlist case study](https://github.com/TheThunda01/gfp-active-learning/tree/main/experiments/shortlist_review) asks a neutral question about the two rules’ first decisions from a shared starting sample. The Linux replay matched both archived selection orders in all four runs. The shortlist kept 4 to 15 of the 64 diversity-only choices. The excluded choices alone cannot explain the later error differences because each rule then selected and learned from its own records. [Read the analysis plan](https://github.com/TheThunda01/gfp-active-learning/blob/main/experiments/shortlist_review/PLAN.md) · [Inspect the four-row result](https://github.com/TheThunda01/gfp-active-learning/blob/main/experiments/shortlist_review/results/seed_comparison.csv)
+The [shortlist case study](https://github.com/TheThunda01/gfp-active-learning/tree/main/experiments/shortlist_review) asks a neutral question about the two rules’ first decisions from a shared starting sample. The Linux replay matched both archived selection orders in all four runs. The [Apple Silicon comparison](MAINTENANCE.md#reproducing-the-archived-model-results) matched both orders in two runs. In the archived results the shortlist kept 4 to 15 of the 64 diversity-only choices. The excluded choices alone cannot explain the later error differences because each rule then selected and learned from its own records. [Read the analysis plan](https://github.com/TheThunda01/gfp-active-learning/blob/main/experiments/shortlist_review/PLAN.md) · [Inspect the four-row result](https://github.com/TheThunda01/gfp-active-learning/blob/main/experiments/shortlist_review/results/seed_comparison.csv)
 
 ## Next direction: MAPK measurement selection
 
-**Completed:** The existing simulation compares three observation schedules and includes an off-grid case in which the hidden parameters lie between the candidate values.
+The [current simulation](https://github.com/TheThunda01/mapk-dynamics-lab#example-results) compares three observation schedules. The fixed schedule had the lowest error in one of 20 runs on the grid and two of six repeats at a single point between grid values.
 
-**Proposed next question:** Under which model or observation assumptions does the apparent advantage of measurement selection disappear?
+**Proposed question** — Under which model or observation assumptions does the apparent advantage of measurement selection disappear?
 
 Extend one declared failure case with matched budgets and an appropriate baseline. Distinguish errors caused by a finite parameter grid from changes to the model structure or observation process. The current simulation has not established how the method performs in a laboratory.
 
-**Completion evidence:** a question and comparison specified before the new run, preserved baseline outputs, reproducible sensitivity results, and a report explaining both useful and unsuccessful observation choices.
+For that follow-up, specify the question and comparison before running the study. Preserve the baseline outputs and report where the selection rule helps, where it fails and how sensitive the findings are to the assumptions.
 
 ## Implemented project inventory
 
@@ -90,4 +90,4 @@ A new repository should answer a question the existing projects cannot address. 
 
 Use original papers for study findings and official documentation for software behavior and dataset definitions. Keep project results separate from literature claims. Label synthetic examples and retrospective simulations, record source versions and reuse terms, and make failed checks understandable. A passing test does not establish biological correctness, clinical utility, or model generalization.
 
-Document the input choices, assumptions, reasonable alternatives, and contributions to each extension. These practices are consistent with [Wilson et al. (2017), Good enough practices in scientific computing](https://doi.org/10.1371/journal.pcbi.1005510). AI assistance remains disclosed. The [shared standard](PORTFOLIO_STANDARDS.md), [assumption register](docs/assumptions.md), and [references](REFERENCES.md) provide the evidence framework.
+Document the input choices, assumptions, reasonable alternatives, and contributions to each extension. These practices are consistent with [Wilson et al. (2017), Good enough practices in scientific computing](https://doi.org/10.1371/journal.pcbi.1005510). The [shared standard](PORTFOLIO_STANDARDS.md), [assumption register](docs/assumptions.md), and [references](REFERENCES.md) provide the evidence framework.

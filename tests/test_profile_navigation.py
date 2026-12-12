@@ -1,11 +1,12 @@
 """Exercise the checked-in landing pages as well as the checker fixtures."""
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from urllib.parse import urlsplit
 import re
 
-from scripts.editorial_checks import local_link_errors, without_fences
+from scripts.editorial_checks import local_link_errors, project_link_errors, without_fences
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,3 +26,42 @@ class ProfileNavigationTest(unittest.TestCase):
         paths = [link.path.strip("/") for link in links if link.netloc == "github.com"]
         projects = manifest["repositories"] + ["colombia-dengue-atlas", "beyond-the-bug"]
         self.assertCountEqual(paths, [f"{manifest['owner']}/{name}" for name in projects])
+
+    def test_published_links_use_the_named_project_and_main_branch(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs = root / "docs"
+            docs.mkdir()
+            (root / "README.md").write_text("# Overview\n\n## Findings\n", encoding="utf-8")
+            (docs / "Read me.md").write_text("# Results\n\n## Trial 1\n", encoding="utf-8")
+            base = "https://github.com/example/study"
+            page = root / "guide.md"
+            page.write_text(
+                f"[Home]({base}#findings)\n"
+                f"[Table]({base}/blob/main/docs/Read%20me.md#trial-1)\n"
+                f"[Folder]({base}/tree/main/docs)\n"
+                f"[Archived]({base}/blob/v1/old.md)\n"
+                f"[External](https://github.com/other/study/blob/main/results.md)\n"
+                f"```md\n[Example]({base}/blob/main/example.md)\n```\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(project_link_errors(page, "example", {"study": root}), [])
+
+    def test_missing_or_mistyped_project_targets_are_reported(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "README.md").write_text("# Overview\n", encoding="utf-8")
+            base = "https://github.com/example/study"
+            page = root / "guide.md"
+            for suffix, expected in [
+                ("#missing", "missing project heading"),
+                ("/blob/main/missing.csv", "missing project target"),
+                ("/tree/main/README.md", "missing project target"),
+                ("/blob/main/%2e%2e/other.md", "outside checkout"),
+            ]:
+                with self.subTest(suffix=suffix):
+                    page.write_text(f"[Test]({base}{suffix})\n", encoding="utf-8")
+                    errors = project_link_errors(page, "example", {"study": root})
+                    self.assertEqual(len(errors), 1)
+                    self.assertIn(expected, errors[0])
+                    self.assertIn(suffix, errors[0])

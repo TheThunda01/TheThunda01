@@ -49,6 +49,41 @@ def local_link_errors(path: Path) -> list[str]:
     return errors
 
 
+def project_link_errors(page: Path, owner: str, projects: dict[str, Path]) -> list[str]:
+    """Check current GitHub links using only the checkouts already downloaded."""
+    errors = []
+    text = without_fences(page.read_text(encoding="utf-8"))
+    for raw in re.findall(r"!?\[[^\]]*\]\((https://github\.com/[^ )\n]+)\)", text):
+        link = urlsplit(raw)
+        parts = link.path.strip("/").split("/")
+        if len(parts) < 2 or parts[0] != owner or parts[1] not in projects:
+            continue
+        root = projects[parts[1]].resolve()
+        if len(parts) == 2:
+            kind, target = "blob", root / "README.md"
+        elif len(parts) >= 5 and parts[2] in {"blob", "tree"} and parts[3] == "main":
+            kind, target = parts[2], root / unquote("/".join(parts[4:]))
+        else:
+            # Historical revisions, issues and workflow URLs need separate checks.
+            continue
+        if not target.resolve().is_relative_to(root):
+            errors.append(f"{page.name}: target outside checkout {raw}")
+            continue
+        present = target.is_dir() if kind == "tree" else target.is_file()
+        if not present:
+            errors.append(f"{page.name}: missing project target {raw}")
+            continue
+        if kind == "tree":
+            target = target / "README.md"
+        fragment = unquote(link.fragment)
+        if (fragment and fragment != "readme" and target.suffix.lower() == ".md"
+                and not re.fullmatch(r"L\d+(?:-L\d+)?", fragment)
+                and (not target.resolve().is_relative_to(root) or not target.is_file()
+                     or fragment not in heading_ids(target.read_text(encoding="utf-8")))):
+            errors.append(f"{page.name}: missing project heading {raw}")
+    return errors
+
+
 def authored_markdown(root: Path) -> list[Path]:
     """Current guides and examples; immutable upstream copies are not edited here."""
     # TEMPLATE_ORIGIN.md is the preserved upstream template, not an active guide.
