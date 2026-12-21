@@ -23,6 +23,13 @@ Which weeks count? In [Putumayo](https://thethunda01.github.io/colombia-dengue-a
 
 ### [Beyond the Bug](https://github.com/TheThunda01/beyond-the-bug)
 
+[Read both books or download the PDF and EPUB editions](https://thethunda01.github.io/beyond-the-bug/#books)
+
+- The **[Applied Practice Experience (APE)](https://thethunda01.github.io/beyond-the-bug/ape/)** uses three synthetic exercises. Try [choosing one record per person and month](https://thethunda01.github.io/beyond-the-bug/ape/selection.html#table-groups), then compare the choices under two rules. [Exercise data](https://github.com/TheThunda01/beyond-the-bug/tree/main/books/ape/data)
+- The **[Integrative Learning Experience (ILE)](https://thethunda01.github.io/beyond-the-bug/ile/)** follows a fictional hospital investigation. Two isolates have zero measured differences, but their specimens were collected six days apart. [What evidence is missing?](https://thethunda01.github.io/beyond-the-bug/ile/response.html#diagram-timeline) · [Case data and sources](https://github.com/TheThunda01/beyond-the-bug/tree/main/books/ile/data)
+
+**Companion studies**
+
 The [World Health Organization](https://www.who.int/news/item/13-10-2025-who-warns-of-widespread-resistance-to-common-antibiotics-worldwide) reported that 25 countries contributed antimicrobial resistance surveillance data in 2016 and 104 in 2023. The [report overview](https://www.who.int/publications/i/item/9789240116337) also counts countries across the full period. [Try the seven hypothetical overlaps](https://thethunda01.github.io/beyond-the-bug/chapters/reporting.html#reporting-overlap) to see what the totals leave open. [Read the opening chapter](https://thethunda01.github.io/beyond-the-bug/chapters/reporting.html) · [Download the counts](https://thethunda01.github.io/beyond-the-bug/data/glass-participation.csv)
 
 [Chapter 2](https://thethunda01.github.io/beyond-the-bug/chapters/comparison.html#reporting-panel) covers two bloodstream resistance indicators over 2016–2024. For methicillin-resistant *Staphylococcus aureus* (MRSA), the mean rose by 15.177 percentage points across available reporters and fell by 0.469 points among the same 18 reporters. The [study](https://github.com/TheThunda01/beyond-the-bug/tree/main/studies/reporting-panel) tests whether the result holds under different reporting requirements. Each country or territory carries equal weight.

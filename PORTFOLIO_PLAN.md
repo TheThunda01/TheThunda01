@@ -38,7 +38,7 @@ Each project documents its own assumptions and limitations. Follow its title to 
 | Project | Implemented scope |
 | --- | --- |
 | [Colombia Dengue Surveillance Atlas](https://github.com/TheThunda01/colombia-dengue-atlas) | Weekly counts, missing records, maps and a [bilingual study of 396 year comparisons](https://github.com/TheThunda01/colombia-dengue-atlas/tree/main/studies/common-weeks) |
-| [Beyond the Bug](https://github.com/TheThunda01/beyond-the-bug) | A reporting overlap exercise and a [comparison of two resistance indicators across 36 year pairs](https://github.com/TheThunda01/beyond-the-bug/tree/main/studies/reporting-panel) |
+| [Beyond the Bug](https://github.com/TheThunda01/beyond-the-bug) | [Two books on interpreting resistance data](https://thethunda01.github.io/beyond-the-bug/#books), a reporting overlap exercise and a [comparison of two resistance indicators across 36 year pairs](https://github.com/TheThunda01/beyond-the-bug/tree/main/studies/reporting-panel) |
 
 <a id="mechanistic-and-systems-modeling"></a>
 

@@ -14,6 +14,14 @@ I’m a public health researcher and molecular laboratory scientist. I study how
 | Can you trace a claim to its source? | [Open EvidenceTrail](https://thethunda01.github.io/evidencetrail/), select **Run demo audit** and search for `R005`. Row 6 needs a source location. |
 | When does a model miss the mark? | [Compare four GFP runs](#when-a-prediction-fell-short) or [see how the scoring window changes a simulated result](https://github.com/TheThunda01/mapk-dynamics-lab#when-did-the-fixed-schedule-do-better). |
 
+## Beyond the Bug
+
+My two books explore how to interpret antimicrobial resistance surveillance data. In the [Applied Practice Experience guide](https://thethunda01.github.io/beyond-the-bug/ape/), two reports agree on the totals but keep different records. Three synthetic examples show how to check the links behind a chart.
+
+The [Integrative Learning Experience handbook](https://thethunda01.github.io/beyond-the-bug/ile/) follows seven isolates from a fictional hospital. Compare the [distance matrix](https://thethunda01.github.io/beyond-the-bug/ile/relationships.html#table-matrix) with the [timeline](https://thethunda01.github.io/beyond-the-bug/ile/response.html#diagram-timeline) to decide which exposures warrant a closer look.
+
+[PDF and EPUB editions](https://thethunda01.github.io/beyond-the-bug/#books) · [Teaching data and calculations](https://github.com/TheThunda01/beyond-the-bug#build-the-books)
+
 ## Why is Bogotá hatched on the dengue map?
 
 For dengue event 210, Colombia’s [weekly surveillance table](https://github.com/TheThunda01/colombia-dengue-atlas/blob/v1.1.0/data/processed/surveillance_weekly.csv) records **4,980 cases in Antioquia** across all 52 weeks of 2019. It contains no source rows for Bogotá in those weeks. I used hatching to show that Bogotá’s count is unknown. A zero would mean the source recorded zero cases.
