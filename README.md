@@ -8,7 +8,9 @@ I’m a public health researcher and molecular laboratory scientist. I study how
 
 | Question | Where to start |
 | --- | --- |
-| What does a gap on a map mean? | [Compare Antioquia and Bogotá on the dengue map](#why-is-bogotá-hatched-on-the-dengue-map) or [try the reporting exercise in *Beyond the Bug*](https://thethunda01.github.io/beyond-the-bug/chapters/reporting.html#reporting-overlap). |
+| Can one week change the comparison? | In [Putumayo](https://thethunda01.github.io/colombia-dengue-atlas/weeks.html), the dengue count fell by 21 cases from 2020 to 2021. Compare weeks 1–52 in each year and it rose by 7. [Ver en español](https://thethunda01.github.io/colombia-dengue-atlas/semanas.html) |
+| Who contributed to the average? | [Compare two resistance indicators](https://thethunda01.github.io/beyond-the-bug/chapters/comparison.html#reporting-panel) across all reporting countries and territories, then keep only those present in both years. |
+| Does a model benefit from related examples? | [Test the same 604 structures](https://github.com/TheThunda01/molecular-solubility-benchmark/tree/main/studies/scaffold-exchange) with and without related structures in training. |
 | Can you trace a claim to its source? | [Open EvidenceTrail](https://thethunda01.github.io/evidencetrail/), select **Run demo audit** and search for `R005`. Row 6 needs a source location. |
 | When does a model miss the mark? | [Compare four GFP runs](#when-a-prediction-fell-short) or [see how the scoring window changes a simulated result](https://github.com/TheThunda01/mapk-dynamics-lab#when-did-the-fixed-schedule-do-better). |
 
@@ -43,7 +45,7 @@ I subtracted the diversity-only rule’s root mean squared error (RMSE) from the
 
 - [Surveillance data quality](https://github.com/TheThunda01/surveillance-data-quality#why-the-percentage-went-up) shows why removing three weeks of observations raised an overall percentage.
 - [Review Compass](https://github.com/TheThunda01/review-compass/blob/main/examples/sample-plan.md) walks through a review question, eligibility criteria and a draft search.
-- [Pasilla expression QC](https://github.com/TheThunda01/pasilla-expression-qc) shows how leaving out one sample changes an RNA sequencing plot.
+- [Pasilla expression QC](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/docs/sample-reconciliation.md) matches seven RNA sequencing libraries to public records and explains why the package and archive totals need separate labels.
 - [Nature's Perfume Lab](https://github.com/TheThunda01/natures-perfume-lab#try-the-explorer) follows ten carbon labels through three molecular drawings.
 
 [Methods and standards](PORTFOLIO_STANDARDS.md) · [Sources](REFERENCES.md) · [Maintenance](MAINTENANCE.md) · [Current work and next question](PORTFOLIO_PLAN.md#next-direction-mapk-measurement-selection)

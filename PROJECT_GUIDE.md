@@ -19,9 +19,13 @@ The [14 research demonstrations](portfolio.json) share a [documentation standard
 
 The [weekly table](https://github.com/TheThunda01/colombia-dengue-atlas/blob/v1.1.0/data/processed/surveillance_weekly.csv) records 4,980 dengue cases for event 210 in Antioquia across 52 weeks in 2019. Bogotá has no source rows for those weeks. Hatching marks its count as unknown. Choose **Copy link to this view** to keep the department, event, dates and map measure together. [View Antioquia](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=cases) · [Compare Bogotá](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=cases) · [Guía en español](https://thethunda01.github.io/colombia-dengue-atlas/es.html)
 
+Which weeks count? In [Putumayo](https://thethunda01.github.io/colombia-dengue-atlas/weeks.html), the full-year difference from 2020 to 2021 was −21 recorded cases. Week 53 contributed 28 in 2020. Using weeks 1–52 in both years gives +7. The [study of 396 comparisons](https://github.com/TheThunda01/colombia-dengue-atlas/tree/main/studies/common-weeks) separates calendar length from missing records. [Comparar semanas en español](https://thethunda01.github.io/colombia-dengue-atlas/semanas.html)
+
 ### [Beyond the Bug](https://github.com/TheThunda01/beyond-the-bug)
 
 The [World Health Organization](https://www.who.int/news/item/13-10-2025-who-warns-of-widespread-resistance-to-common-antibiotics-worldwide) reported that 25 countries contributed antimicrobial resistance surveillance data in 2016 and 104 in 2023. The [report overview](https://www.who.int/publications/i/item/9789240116337) also counts countries across the full period. [Try the seven hypothetical overlaps](https://thethunda01.github.io/beyond-the-bug/chapters/reporting.html#reporting-overlap) to see what the totals leave open. [Read the opening chapter](https://thethunda01.github.io/beyond-the-bug/chapters/reporting.html) · [Download the counts](https://thethunda01.github.io/beyond-the-bug/data/glass-participation.csv)
+
+[Chapter 2](https://thethunda01.github.io/beyond-the-bug/chapters/comparison.html#reporting-panel) covers two bloodstream resistance indicators over 2016–2024. For methicillin-resistant *Staphylococcus aureus* (MRSA), the mean rose by 15.177 percentage points across available reporters and fell by 0.469 points among the same 18 reporters. The [study](https://github.com/TheThunda01/beyond-the-bug/tree/main/studies/reporting-panel) tests whether the result holds under different reporting requirements. Each country or territory carries equal weight.
 
 <a id="current-learning-investigation-gfp"></a>
 <a id="current-investigation-gfp"></a>
@@ -56,7 +60,7 @@ The [public example](https://github.com/TheThunda01/sequence-quality-toolkit/blo
 
 ### [Pasilla expression QC](https://github.com/TheThunda01/pasilla-expression-qc)
 
-Omitting `treated1` changed the sample plot most under both normalization methods. The [archive totals](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/data/README.md#what-the-archive-totals-establish) match all three single-read libraries. The four paired totals remain unresolved. [Check the archive comparison](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/data/README.md#check-the-table) · [See the seven omission results](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/results/leave_one_out_stability.csv)
+Omitting `treated1` changed the sample plot most under both normalization methods. The [gene profiles](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/docs/sample-reconciliation.md#column-links) link it to GSM461179. The three single-read totals agree exactly. The four paired libraries contain 92,753 more pairs in the [archive recount](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/docs/sample-reconciliation.md#verifying-the-paired-files) than the package lists. The original calculation remains undocumented. [See the seven omission results](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/results/leave_one_out_stability.csv)
 
 <a id="mechanistic-and-systems-modeling"></a>
 <a id="molecular-and-cellular-learning"></a>
@@ -69,7 +73,9 @@ In the [archived logistic regression comparison](https://github.com/TheThunda01/
 
 ### [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark)
 
-All three models had higher error when related molecular structures stayed together. The test records also changed, so the split alone cannot explain the difference. The [separate acyclic holdout](https://github.com/TheThunda01/molecular-solubility-benchmark#how-well-do-models-trained-on-ring-structures-predict-acyclic-solubility) tests all 317 records without rings together. [Inspect the two original partitions](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/README.md#example-results) · [Check the replay limits](MAINTENANCE.md#reproducing-the-archived-model-results)
+All three models had higher error when related molecular structures stayed together. The test records also changed, so the split alone cannot explain the difference. The [separate acyclic holdout](https://github.com/TheThunda01/molecular-solubility-benchmark#how-well-do-models-trained-on-ring-structures-predict-acyclic-solubility) tests all 317 records without rings together. [Inspect the two original partitions](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/README.md#example-results) · [Check the reconstructed folds](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/docs/verification.md#reconstructing-the-original-folds)
+
+The [follow-up experiment](https://github.com/TheThunda01/molecular-solubility-benchmark/tree/main/studies/scaffold-exchange) holds each of 604 target structures fixed and uses 600 training structures per fit. Replacing other training examples with members of the target’s structural group lowered the mean absolute error from 0.844 to 0.818 log units when each of the 71 groups had equal weight. A training-mean baseline also improved.
 
 ### [Morphology transfer benchmark](https://github.com/TheThunda01/morphology-transfer-benchmark)
 

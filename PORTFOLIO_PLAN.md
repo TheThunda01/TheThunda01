@@ -37,8 +37,8 @@ Each project documents its own assumptions and limitations. Follow its title to 
 
 | Project | Implemented scope |
 | --- | --- |
-| [Colombia Dengue Surveillance Atlas](https://github.com/TheThunda01/colombia-dengue-atlas) | Weekly counts, missing coverage, department comparisons and shareable map views in English and Spanish |
-| [Beyond the Bug](https://github.com/TheThunda01/beyond-the-bug) | Public health chapters and a worked exercise on the overlap between two groups of reporting countries |
+| [Colombia Dengue Surveillance Atlas](https://github.com/TheThunda01/colombia-dengue-atlas) | Weekly counts, missing records, maps and a [bilingual study of 396 year comparisons](https://github.com/TheThunda01/colombia-dengue-atlas/tree/main/studies/common-weeks) |
+| [Beyond the Bug](https://github.com/TheThunda01/beyond-the-bug) | A reporting overlap exercise and a [comparison of two resistance indicators across 36 year pairs](https://github.com/TheThunda01/beyond-the-bug/tree/main/studies/reporting-panel) |
 
 <a id="mechanistic-and-systems-modeling"></a>
 
@@ -58,7 +58,7 @@ Each project documents its own assumptions and limitations. Follow its title to 
 | --- | --- |
 | [Surveillance data quality](https://github.com/TheThunda01/surveillance-data-quality) | CDC snapshot comparisons, pooled test positivity, reporting coverage and checks for changes too small to show at four decimal places |
 | [Sequence Quality Toolkit](https://github.com/TheThunda01/sequence-quality-toolkit) | FASTQ checks, read counts by cycle, paired-file consistency, input fingerprints and a summary-only reporting option |
-| [Pasilla expression QC](https://github.com/TheThunda01/pasilla-expression-qc) | Normalization, sample omission, principal component plots and a comparison of library totals with public archive records |
+| [Pasilla expression QC](https://github.com/TheThunda01/pasilla-expression-qc) | Normalization, sample omission, principal component plots and a [seven-library comparison against public gene profiles and files](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/docs/sample-reconciliation.md) |
 
 <a id="molecular-and-cellular-learning"></a>
 
@@ -67,7 +67,7 @@ Each project documents its own assumptions and limitations. Follow its title to 
 | Project | Implemented scope |
 | --- | --- |
 | [Cell-feature model validation](https://github.com/TheThunda01/cell-feature-model-validation) | Repeated nested cross-validation, calibration, tied cutoffs and comparisons with a fixed cutoff under the same error penalty |
-| [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark) | Identity and scaffold grouping, replay of recorded validation folds and a separate holdout of all compounds without rings |
+| [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark) | [Validation fold reconstruction](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/docs/verification.md#reconstructing-the-original-folds), a separate holdout of compounds without rings and a [matched comparison across 71 scaffolds](https://github.com/TheThunda01/molecular-solubility-benchmark/tree/main/studies/scaffold-exchange) |
 | [Morphology transfer benchmark](https://github.com/TheThunda01/morphology-transfer-benchmark) | Compound retrieval, class support and a comparison of classification from cell features and plate layout |
 | [Protein structure evidence](https://github.com/TheThunda01/protein-structure-evidence) | Carbonic anhydrase II residue mapping, structural alignment, confidence and displacement, zinc-site geometry and verified coordinate exports |
 | [Yeast flux workbench](https://github.com/TheThunda01/yeast-flux-workbench) | Six constraint scenarios, possible flux ranges and checks that relate requested bounds to the solver’s values |
