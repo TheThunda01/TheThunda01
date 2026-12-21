@@ -17,7 +17,7 @@ The standard Mac install and a source build of the same scikit-learn release gav
 | Project | Standard install on Apple Silicon | Reproduction using the checked setup |
 | --- | --- | --- |
 | [GFP active learning](https://github.com/TheThunda01/gfp-active-learning/blob/main/README.md#quick-start) | The first curve error was 0.798732. The [shortlist audit](https://github.com/TheThunda01/gfp-active-learning/tree/main/experiments/shortlist_review) matched both archived orders for two of four seeds. | The first error was 0.798622. Six CSVs matched, the 9,600 final predictions passed the 16-row metric check and the first selection orders matched for all four seeds. |
-| [Cell-feature model validation](https://github.com/TheThunda01/cell-feature-model-validation/blob/main/docs/verification.md#platform-comparison) | Sixteen values differed across three random forest tables. The six selected cutoffs and six holdout rows agreed. | Nine CSV tables and two JSON files matched within tolerance. All 49 unit tests passed. |
+| [Cell-feature model validation](https://github.com/TheThunda01/cell-feature-model-validation/blob/main/docs/verification.md#platform-comparison) | Sixteen values differed across three random forest tables. The six selected cutoffs and six holdout rows agreed. | Nine CSV tables and two JSON files matched within tolerance. The [cutoff comparison](https://github.com/TheThunda01/cell-feature-model-validation/blob/main/docs/cutoff-comparison.md) includes ties and a fixed 0.50 reference. |
 | [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/docs/verification.md#platform-comparison) | The saved predictions passed arithmetic checks. Fresh fits differed for three of the six model and partition combinations. | With the recorded folds, all 16 training candidates, all six final score rows and the selected parameters matched. Regenerated folds still changed the scaffold ridge result. |
 
 ### Tested Mac setup
@@ -45,15 +45,19 @@ python scripts/check_reproduction.py --require-regenerated-folds
 python scripts/check_reproduction.py --recorded-folds
 ```
 
-The first command requires an exact match on independently regenerated folds as well as a complete recorded replay. On this Mac, 67 of 902 scaffold training rows moved to another fold and ridge selected 100 instead of 10. The second verifies and reuses the [original assignment rows](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/audit/assignments.csv) before recomputing the search and fitting the models. The outer test rows stayed fixed.
+**The first command failed on this Mac.** All five identity-grouped validation sets and three of the five scaffold-grouped sets changed. In the latter comparison, 67 of 902 training rows moved to another fold. Ridge regression selected a penalty of 100 instead of 10. Its root mean squared error changed from 1.250412 to 1.210852. [Compare the fold membership and scores](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/docs/verification.md#platform-comparison)
 
-This distinction also mattered on GitHub. One [Linux run](https://github.com/TheThunda01/molecular-solubility-benchmark/actions/runs/48938119086/job/150516280470) regenerated every fold. In later [Linux](https://github.com/TheThunda01/molecular-solubility-benchmark/actions/runs/48938431081/job/150517291178) and [Windows](https://github.com/TheThunda01/molecular-solubility-benchmark/actions/runs/48938431081/job/150517291060) jobs, all five identity-grouped validation sets changed but the selected settings and test scores still matched. Both jobs passed the complete recorded replay. The operating system label alone cannot predict which validation rows a new installation will generate.
+**The recorded replay passed.** The second command verifies and reuses the [original assignment rows](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/audit/assignments.csv) before recomputing the search and fitting the models. Both comparisons used the same outer test rows.
+
+The [separate test on 317 compounds without rings](https://github.com/TheThunda01/molecular-solubility-benchmark#how-well-do-models-trained-on-ring-structures-predict-acyclic-solubility) recovered the two partitions, selected settings and [nine saved scores](https://github.com/TheThunda01/molecular-solubility-benchmark/blob/main/examples/acyclic-holdout/scores.json). New runs save fingerprints for the five inner validation folds. The original example did not record them, so the earlier fold membership cannot be confirmed.
+
+Fold membership also differed between GitHub runs of the original benchmark. One [Linux run](https://github.com/TheThunda01/molecular-solubility-benchmark/actions/runs/48938119086/job/150516280470) regenerated every fold. In later [Linux](https://github.com/TheThunda01/molecular-solubility-benchmark/actions/runs/48938431081/job/150517291178) and [Windows](https://github.com/TheThunda01/molecular-solubility-benchmark/actions/runs/48938431081/job/150517291060) jobs, all five identity-grouped validation sets changed but the selected settings and test scores still matched. Both jobs passed the complete recorded replay. The operating system label alone cannot predict which validation rows a new installation will generate.
 
 Keep any failed comparison alongside the successful one. Checking saved predictions, replaying a fixed validation design and reconstructing the design from scratch answer different questions.
 
 ## Automated checks and suggested manual reviews
 
-The [published guide workflow](.github/workflows/portfolio.yml) is scheduled for Mondays at 09:23 UTC. It can also run manually or when the files listed in the workflow change on `main`. It checks the [14 projects in the manifest](portfolio.json). The [documentation tests](.github/workflows/docs-checker.yml) run on pushes and pull requests.
+The [published guide workflow](.github/workflows/portfolio.yml) is scheduled for Mondays at 09:23 UTC. It can also run manually or when the files listed in the workflow change on `main`. It follows local Markdown links and links to current project files across the profile and [all 16 projects](portfolio.json). It also checks the guide structure and source records of the 14 research demonstrations. Links to old revisions, workflow runs, external sources and live sites need separate checks. The [documentation tests](.github/workflows/docs-checker.yml) run on pushes and pull requests.
 
 The following reviews are manual suggestions.
 
@@ -74,7 +78,7 @@ The [project-specific practical-use guides](RESEARCH_REVIEW.md) contain the next
 
 ## Historical portfolio branch
 
-`portfolio/computational-biology-2026-10` preserves the early four-project layout. Those projects now have newer standalone repositories linked from the profile. Keep the branch as historical context; do not merge its older layout into the current profile. The [project guide](PROJECT_GUIDE.md) lists the current collection, including the Atlas and book outside the [shared manifest](portfolio.json).
+`portfolio/computational-biology-2026-10` preserves the early four-project layout. Those projects now have newer standalone repositories linked from the profile. Keep the branch as historical context; do not merge its older layout into the current profile. The [project guide](PROJECT_GUIDE.md) lists the current collection, including the Atlas and book listed as companions in the [shared manifest](portfolio.json).
 
 ## Platform checks
 
@@ -83,9 +87,9 @@ Use a fresh Windows checkout as well as Linux CI when changing byte-level input 
 
 ## Portfolio navigation
 
-Offer direct links to the Atlas comparison, the surveillance audit, the reviewer demo and the enzyme workbench. Link each featured result to its data. The complete inventory belongs in [PROJECT_GUIDE.md](PROJECT_GUIDE.md); implemented scope and future work belong in [PORTFOLIO_PLAN.md](PORTFOLIO_PLAN.md). Keep those pages and the profile pins aligned when a project's role changes.
+Offer direct links to the Atlas comparison, the surveillance audit, the EvidenceTrail demo and the modeling studies. Link each featured result to its data. The complete inventory belongs in [PROJECT_GUIDE.md](PROJECT_GUIDE.md); implemented scope and future work belong in [PORTFOLIO_PLAN.md](PORTFOLIO_PLAN.md). Keep those pages and the profile pins aligned when a project's role changes.
 
-The modeling studies can be read in order from enzyme kinetics to the completed GFP study and then MAPK. They use separate datasets. Review Compass has a sample plan linked from the profile’s research software section.
+The modeling studies can be read in order from enzyme kinetics to the completed GFP study and then MAPK. They use separate datasets. The [Review Compass examples](https://github.com/TheThunda01/review-compass#one-topic-four-review-questions) compare four ways to ask a review question.
 
 ### Repository descriptions, demo links, and topics
 

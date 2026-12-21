@@ -1,10 +1,10 @@
 """Mechanical checks for an editorial review; these do not assess scientific truth."""
 from __future__ import annotations
 
-from datetime import date
 import json
-from pathlib import Path
 import re
+from datetime import date
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 try:
@@ -36,34 +36,45 @@ def heading_ids(text: str) -> set[str]:
         next_number[slug] = number
         result.add(candidate)
     # Explicit anchors do not participate in GitHub's heading numbering.
-    result.update(re.findall(r'<(?:a|h[1-6])\b[^>]*(?:id|name)=["\']([^"\']+)', text, re.I))
+    result.update(re.findall(r'<(?:a|h[1-6])\b[^>]*(?:id|name)=["\']([^"\']+)', text, re.IGNORECASE))
     return result
 
 
-def local_link_errors(path: Path) -> list[str]:
+def local_link_errors(path: Path, root: Path | None = None) -> list[str]:
     errors = []
+    if root is not None:
+        root = root.resolve()
+        if not path.resolve().is_relative_to(root):
+            return [f"{path}: document outside checkout"]
     text = without_fences(path.read_text(encoding="utf-8"))
     for raw in re.findall(r"!?\[[^\]]*\]\(([^\s)]+)(?:\s+[^)]*)?\)", text):
         target = urlsplit(raw.strip("<>"))
         if target.scheme or target.netloc:
             continue
         linked = path if not target.path else path.parent / unquote(target.path)
-        if not linked.exists():
+        if root is not None and not linked.resolve().is_relative_to(root):
+            errors.append(f"{path}: target outside checkout {raw}")
+        elif not linked.exists():
             errors.append(f"{path}: missing local target {raw}")
-        elif target.fragment and linked.suffix.lower() == ".md":
-            if unquote(target.fragment) not in heading_ids(linked.read_text(encoding="utf-8")):
-                errors.append(f"{path}: missing Markdown heading {raw}")
+        elif (target.fragment and linked.is_file() and linked.suffix.lower() == ".md"
+              and unquote(target.fragment) not in heading_ids(linked.read_text(encoding="utf-8"))):
+            errors.append(f"{path}: missing Markdown heading {raw}")
     return errors
 
 
-def project_link_errors(page: Path, owner: str, projects: dict[str, Path]) -> list[str]:
+def project_link_errors(page: Path, owner: str, projects: dict[str, Path],
+                        *, complete_inventory: bool = False) -> list[str]:
     """Check current GitHub links using only the checkouts already downloaded."""
     errors = []
     text = without_fences(page.read_text(encoding="utf-8"))
     for raw in re.findall(r"!?\[[^\]]*\]\((https://github\.com/[^ )\n]+)\)", text):
         link = urlsplit(raw)
         parts = link.path.strip("/").split("/")
-        if len(parts) < 2 or parts[0] != owner or parts[1] not in projects:
+        if len(parts) < 2 or parts[0] != owner:
+            continue
+        if parts[1] not in projects:
+            if complete_inventory:
+                errors.append(f"{page.name}: unknown project {raw}")
             continue
         root = projects[parts[1]].resolve()
         if len(parts) == 2:
@@ -113,7 +124,7 @@ def audit_errors(path: Path) -> list[str]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         if not isinstance(data, dict):
-            raise ValueError("audit must be an object")
+            raise TypeError("audit must be an object")
         for key in ("review_date", "scope", "limits", "references"):
             if key not in data:
                 errors.append(f"{path.name}: missing {key}")
@@ -196,7 +207,7 @@ def inspect_editorial_review(root: Path, review_date: str) -> list[str]:
             errors.append(f"Missing or empty review guide: {relative}")
     errors.extend(audit_errors(root / "docs/reference-audit.json"))
     for path in authored_markdown(root):
-        errors.extend(local_link_errors(path))
+        errors.extend(local_link_errors(path, root))
     readme = root / "README.md"
     if readme.is_file():
         text = readme.read_text(encoding="utf-8")

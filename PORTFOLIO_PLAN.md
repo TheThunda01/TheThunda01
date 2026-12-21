@@ -1,8 +1,8 @@
 # Portfolio roadmap
 
-The direction is **from biological measurements to better experiments**: examine the inputs, test what a model can support, and investigate which observation would help next. The GFP shortlist follow-up is complete. The next proposed investigation examines when simulated MAPK measurement selection loses its advantage.
+How much does a result depend on what we measured, what we left out and how we scored a prediction? Start with a fitted enzyme curve, compare the first decisions of two GFP sampling rules, then change the scoring window in a MAPK simulation. Each study uses its own data and assumptions.
 
-The [project guide](PROJECT_GUIDE.md) covers the fourteen demonstrations in this roadmap and the companion public-health atlas and book. Enzyme kinetics is the introduction, GFP is the completed sampling study, and MAPK is the next research direction. The supporting projects supply measurement checks, evaluation methods, evidence workflows, and an accessible visual example. They use different systems and do not form an integrated discovery pipeline.
+The [project guide](PROJECT_GUIDE.md) links all 14 research demonstrations and two companion projects. The sections below separate the completed comparisons from the next question.
 
 <a id="current-priority-depth-in-the-gfp-investigation"></a>
 
@@ -12,19 +12,33 @@ The [four-policy ablation](https://github.com/TheThunda01/gfp-active-learning/bl
 
 The [shortlist case study](https://github.com/TheThunda01/gfp-active-learning/tree/main/experiments/shortlist_review) asks a neutral question about the two rules’ first decisions from a shared starting sample. The Linux replay matched both archived selection orders in all four runs. The [Apple Silicon comparison](MAINTENANCE.md#reproducing-the-archived-model-results) matched both orders in two runs with the standard install and in all four with floating-point contraction disabled. In the archived results the shortlist kept 4 to 15 of the 64 diversity-only choices. The excluded choices alone cannot explain the later error differences because each rule then selected and learned from its own records. [Read the analysis plan](https://github.com/TheThunda01/gfp-active-learning/blob/main/experiments/shortlist_review/PLAN.md) · [Inspect the four-row result](https://github.com/TheThunda01/gfp-active-learning/blob/main/experiments/shortlist_review/results/seed_comparison.csv)
 
-## Next direction: MAPK measurement selection
+<a id="next-direction-mapk-measurement-selection"></a>
 
-The [current simulation](https://github.com/TheThunda01/mapk-dynamics-lab#example-results) compares three observation schedules. The fixed schedule had the lowest error in one of 20 runs on the grid and two of six repeats at a single point between grid values.
+## Does the scoring window change which schedule wins?
 
-**Proposed question** — Under which model or observation assumptions does the apparent advantage of measurement selection disappear?
+In the [MAPK simulation](https://github.com/TheThunda01/mapk-dynamics-lab#when-did-the-fixed-schedule-do-better), three rules each chose 12 observations. The variance-guided rule had the lowest **mean** prediction error in all four comparisons. Some individual runs favored the fixed schedule, especially when the score included only the eight times after the last possible observation.
 
-Extend one declared failure case with matched budgets and an appropriate baseline. Distinguish errors caused by a finite parameter grid from changes to the model structure or observation process. The current simulation has not established how the method performs in a laboratory.
+| Simulated setting | Fixed schedule had the lowest error across all 81 times | Fixed schedule had the lowest error at the last eight times |
+| --- | ---: | ---: |
+| [Answer among the candidate models](https://github.com/TheThunda01/mapk-dynamics-lab/blob/main/results/trials.csv) | 1 of 20 | 3 of 20 |
+| [Answer between candidate values](https://github.com/TheThunda01/mapk-dynamics-lab/blob/main/results/stress_trials.csv) | 2 of 6 | 3 of 6 |
 
-For that follow-up, specify the question and comparison before running the study. Preserve the baseline outputs and report where the selection rule helps, where it fails and how sensitive the findings are to the assumptions.
+The six repeats use one off-grid setting. These counts describe the runs shown. They cannot establish how often a schedule will work in a laboratory.
+
+### Next question
+
+Would the same rule still have the lowest average error if the model structure or the way observations are generated changed? For a follow-up, change one assumption at a time, keep the observation budget fixed and choose the scoring window in advance. Preserve the current results for comparison.
 
 ## Implemented project inventory
 
-The groups below describe each project's role in the story, not a ranking of scientific validity. Each project's practical-use guide retains its detailed limitations and improvement criteria.
+Each project documents its own assumptions and limitations. Follow its title to inspect the inputs and results.
+
+### Public health
+
+| Project | Implemented scope |
+| --- | --- |
+| [Colombia Dengue Surveillance Atlas](https://github.com/TheThunda01/colombia-dengue-atlas) | Weekly counts, missing coverage, department comparisons and shareable map views in English and Spanish |
+| [Beyond the Bug](https://github.com/TheThunda01/beyond-the-bug) | Public health chapters and a worked exercise on the overlap between two groups of reporting countries |
 
 <a id="mechanistic-and-systems-modeling"></a>
 
@@ -32,9 +46,9 @@ The groups below describe each project's role in the story, not a ranking of sci
 
 | Project | Implemented scope |
 | --- | --- |
-| [Enzyme kinetics workbench](https://github.com/TheThunda01/enzyme-kinetics-workbench) | archived Puromycin data, Michaelis–Menten fits, apparent-parameter profiles, concentration-range sensitivity, and conditional mathematical information scenarios |
-| [GFP active learning](https://github.com/TheThunda01/gfp-active-learning) | provenance-documented fluorescence subset, retrospective acquisition comparisons, separate sequence-shifted evaluation, and final-budget prediction checks |
-| [MAPK dynamics lab](https://github.com/TheThunda01/mapk-dynamics-lab) | pinned MAPK model, numerical checks, finite-grid Bayesian updating, three virtual selection policies, and an off-grid stress case |
+| [Enzyme kinetics workbench](https://github.com/TheThunda01/enzyme-kinetics-workbench) | Puromycin reaction rates, Michaelis–Menten fits, concentration ranges and interval coverage under simulated responses |
+| [GFP active learning](https://github.com/TheThunda01/gfp-active-learning) | Retrospective sampling comparisons, first-batch overlap and prediction errors at two checkpoints on nearby and distant variants |
+| [MAPK dynamics lab](https://github.com/TheThunda01/mapk-dynamics-lab) | Simulated signaling curves, three observation schedules and comparisons across two scoring windows and two model settings |
 
 <a id="measurements-and-statistical-validation"></a>
 
@@ -42,9 +56,9 @@ The groups below describe each project's role in the story, not a ranking of sci
 
 | Project | Implemented scope |
 | --- | --- |
-| [Surveillance data quality](https://github.com/TheThunda01/surveillance-data-quality) | Real CDC snapshot, denominator diagnostics, snapshot comparison, synthetic as-of tests, and typed preflight findings |
-| [Sequence Quality Toolkit](https://github.com/TheThunda01/sequence-quality-toolkit) | Streaming FASTQ checks, paired-file consistency, per-cycle denominators, a public yeast prefix, FASTA/manifest reconciliation, and optional input-lock enforcement |
-| [Pasilla expression QC](https://github.com/TheThunda01/pasilla-expression-qc) | Input fingerprints, normalization/PCA sensitivity, condition/read-type diagnostics, numeric output comparison, and an unresolved source-label caveat |
+| [Surveillance data quality](https://github.com/TheThunda01/surveillance-data-quality) | CDC snapshot comparisons, pooled test positivity, reporting coverage and checks for changes too small to show at four decimal places |
+| [Sequence Quality Toolkit](https://github.com/TheThunda01/sequence-quality-toolkit) | FASTQ checks, read counts by cycle, paired-file consistency, input fingerprints and a summary-only reporting option |
+| [Pasilla expression QC](https://github.com/TheThunda01/pasilla-expression-qc) | Normalization, sample omission, principal component plots and a comparison of library totals with public archive records |
 
 <a id="molecular-and-cellular-learning"></a>
 
@@ -52,39 +66,39 @@ The groups below describe each project's role in the story, not a ranking of sci
 
 | Project | Implemented scope |
 | --- | --- |
-| [Cell-feature model validation](https://github.com/TheThunda01/cell-feature-model-validation) | Repeated nested CV, calibration, cross-fitted thresholds, preserved historical holdout results, and candidate-input/feature-declaration checks |
-| [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark) | attributed solubility data, descriptors, identity/scaffold grouping, training-only model selection, and held-out prediction/error checks |
-| [Morphology transfer benchmark](https://github.com/TheThunda01/morphology-transfer-benchmark) | raw LINCS profile subset, control normalization, explicit class-support exclusions, compound-held-out retrieval, and simple classification baselines |
-| [Protein structure evidence](https://github.com/TheThunda01/protein-structure-evidence) | carbonic anhydrase II residue mapping, structure superposition, separate confidence and displacement summaries, zinc-site geometry, and checked coordinate exports |
-| [Yeast flux workbench](https://github.com/TheThunda01/yeast-flux-workbench) | pinned Yeast-GEM model, six bound scenarios, selected flux variability, numerical diagnostics, and alternative-solver verification |
+| [Cell-feature model validation](https://github.com/TheThunda01/cell-feature-model-validation) | Repeated nested cross-validation, calibration, tied cutoffs and comparisons with a fixed cutoff under the same error penalty |
+| [Molecular solubility benchmark](https://github.com/TheThunda01/molecular-solubility-benchmark) | Identity and scaffold grouping, replay of recorded validation folds and a separate holdout of all compounds without rings |
+| [Morphology transfer benchmark](https://github.com/TheThunda01/morphology-transfer-benchmark) | Compound retrieval, class support and a comparison of classification from cell features and plate layout |
+| [Protein structure evidence](https://github.com/TheThunda01/protein-structure-evidence) | Carbonic anhydrase II residue mapping, structural alignment, confidence and displacement, zinc-site geometry and verified coordinate exports |
+| [Yeast flux workbench](https://github.com/TheThunda01/yeast-flux-workbench) | Six constraint scenarios, possible flux ranges and checks that relate requested bounds to the solver’s values |
 
 ### Evidence and research workflows
 
 | Project | Implemented scope |
 | --- | --- |
-| [EvidenceTrail](https://github.com/TheThunda01/evidencetrail) | Table checks, comparison coverage, missingness, review decisions, bounded archive verification, and optional comparison with a supplied expected digest |
-| [Review Compass](https://github.com/TheThunda01/review-compass) | Review planning, literal keyword cues, query checks, exact-text search records, and explicit predecessor links for revisions |
+| [EvidenceTrail](https://github.com/TheThunda01/evidencetrail) | Table checks, searchable findings, reviewer comparisons, complete exports and archive verification |
+| [Review Compass](https://github.com/TheThunda01/review-compass) | Four question formats, a sample review plan, search records, query checks and links between revisions |
 
 ### A visual introduction
 
 | Project | Implemented scope |
 | --- | --- |
-| [Nature's Perfume Lab](https://github.com/TheThunda01/natures-perfume-lab) | attributed terpene graphs, curated carbon correspondence, enzyme sequence comparison, structural coverage, and a reproducible molecular explorer |
+| [Nature's Perfume Lab](https://github.com/TheThunda01/natures-perfume-lab) | Terpene graphs, carbon labels across structures, sequence comparisons and a molecular explorer with a key for each view |
 
 ## Later possibilities
 
-These options extend beyond the completed GFP comparison and the proposed MAPK study.
+The following are proposals. Each would need its own data, evaluation plan and criteria for interpreting the result.
 
 - **How much did a published number change?** Compare the same 41 weeks in the October 20 CDC capture and a later compatible release. For each release, show pooled positivity for all 41 weeks and for the first 38. Separate changes in counts, availability and posting dates. The current capture alone supports only the within-release comparison.
 - **Can reviewers trace a decision across tools?** Export a blank EvidenceTrail table from a Review Compass plan. Use a synthetic example to check that a disagreement can be traced back to a specific field and page after export.
 - **How do readers interpret hatching?** In a small voluntary pilot with synthetic charts, compare hatching alone with direct labels. Record how often readers confuse a reported zero, a missing observation and an excluded week.
 - **When does age adjustment change a ranking?** Create an interactive example with two synthetic populations and a common age distribution. Show the weights and arithmetic for one reversal and one stable ranking.
-- **Stronger external evaluation:** assess compatible independent conditions or data for the systems and morphology studies before changing model complexity. Consider a documented R/Bioconductor analysis, sequence-tool scaling, and an independent walkthrough of the review tools.
-- **An experiment–model feedback loop:** develop a bounded question with suitable collaborators, a protocol, prospective measurements, and a validation plan. Current simulations and reanalyses do not supply that evidence.
-- **Longer-term applications:** explore host–pathogen research, drug discovery, and literature-support tools only with suitable endpoints, data governance, and validation. Structure, solubility, or morphology scores alone cannot establish therapeutic benefit; the current collection is not a completed host–pathogen investigation or a validated autonomous research system.
-- **Research-software contribution:** contribute a useful change to established software after reviewing its methods, contribution guidance, and tests.
+- **How well do results transfer?** Assess compatible independent conditions or data for the systems and morphology studies before changing model complexity. Consider a documented R/Bioconductor analysis, sequence-tool scaling, and an independent walkthrough of the review tools.
+- **Which prediction could a new measurement test?** Develop a bounded question with suitable collaborators, a protocol, prospective measurements, and a validation plan. Current simulations and reanalyses do not supply that evidence.
+- **Where could the methods be useful?** Explore host–pathogen research, drug discovery, and literature-support tools only with suitable endpoints, data governance, and validation. Structure, solubility, or morphology scores alone cannot establish therapeutic benefit.
+- **Could other researchers use a check developed here?** Identify a shared need in an existing software project and review its methods, contribution guidance and tests before proposing a change.
 
-A new repository should answer a question the existing projects cannot address. The [systems and cellular expansion](PROJECT_EXPANSION.md) preserves the scope of the earlier expansion; the [maintenance guide](MAINTENANCE.md) links review history and describes proposed manual upkeep.
+A new repository should answer a question the existing projects cannot address. The [systems and cellular expansion](PROJECT_EXPANSION.md) preserves the scope of the earlier expansion. The [maintenance guide](MAINTENANCE.md) links review history and describes proposed manual upkeep.
 
 ## Evidence standard
 

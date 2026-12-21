@@ -4,7 +4,7 @@ Each project should give a new reader enough information to understand the quest
 
 ## A familiar route through each project
 
-The fourteen projects in [the manifest](portfolio.json) follow the same seven sections. The public-health atlas and book use separate formats.
+The 14 research demonstrations in [the manifest](portfolio.json) follow the same seven sections. The two companion projects, the public health atlas and the book, use their own formats.
 
 1. **Why this project** — the problem, intended reader, and rationale.
 2. **What it does** — implemented behavior, with a clear boundary around future ideas.
@@ -54,9 +54,12 @@ A proposed extension should state what changes, why it matters, and how success 
 
 ## Checking consistency
 
-To check the public default branches of the 14 projects in [the manifest](portfolio.json), run `python scripts/check_published_docs.py` with Python 3.12 and Git. The script prints each revision, checks the most recent editorial review and removes temporary checkouts on exit. It reads the downloaded files without running project code.
+From a Git checkout of the profile, run `python scripts/check_published_docs.py` with Python 3.12 and Git. The script downloads the `main` branches of all 16 projects, prints each revision and removes the temporary checkouts on exit. It reads the published material without running project code.
 
-The [link check](scripts/editorial_checks.py) also follows links from the profile, project guide, roadmap and maintenance guide into those checkouts. It checks repository home pages, `main` files and directories, and ordinary Markdown headings. Older revisions, the two companion projects, workflow runs and external websites require separate verification.
+- The [navigation check](scripts/check_published_docs.py) reads tracked Markdown across the profile, research projects and companions. It skips upstream copies, licenses and vendored files. The [link checks](scripts/editorial_checks.py) look for missing local files, unknown project names, broken links to current project files and directories, and missing Markdown headings in ordinary inline links.
+- The [documentation check](scripts/check_portfolio_docs.py) checks the shared structure and most recent editorial review for the 14 research demonstrations.
+
+Inspect links to older revisions, workflow runs, deployed sites and external sources separately.
 
 For existing local checkouts in one directory, run this command from the profile repository.
 

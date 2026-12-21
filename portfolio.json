@@ -16,5 +16,9 @@
     "cell-feature-model-validation",
     "evidencetrail",
     "review-compass"
+  ],
+  "companion_repositories": [
+    "colombia-dengue-atlas",
+    "beyond-the-bug"
   ]
 }
