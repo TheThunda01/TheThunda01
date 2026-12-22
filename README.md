@@ -2,9 +2,26 @@
 
 I’m a public health researcher and molecular laboratory scientist. I study how missing records, measurement choices and model assumptions change what we can conclude from data.
 
-[Guide to all 16 projects](PROJECT_GUIDE.md) · [My writing in Public Health Post](https://publichealthpost.org/disease/ais-least-glamorous-job/) · [LinkedIn](https://www.linkedin.com/in/brandon-huynh-mph-0326b7319/)
+## Beyond the Bug
+
+[Two books on antimicrobial resistance surveillance](https://thethunda01.github.io/beyond-the-bug/) · [Read the APE](https://thethunda01.github.io/beyond-the-bug/ape/) · [Read the ILE](https://thethunda01.github.io/beyond-the-bug/ile/)
+
+<p align="center">
+  <a href="https://thethunda01.github.io/beyond-the-bug/ape/"><img src="https://raw.githubusercontent.com/TheThunda01/beyond-the-bug/main/books/ape/cover.jpg" width="36%" alt="Read Beyond the Bug — Applied Practice Experience (APE) on data integration"></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://thethunda01.github.io/beyond-the-bug/ile/"><img src="https://raw.githubusercontent.com/TheThunda01/beyond-the-bug/main/books/ile/cover.jpg" width="36%" alt="Read Beyond the Bug — Integrative Learning Experience (ILE) on genomic epidemiology"></a>
+</p>
+
+**[Applied Practice Experience (APE)](https://thethunda01.github.io/beyond-the-bug/ape/)** · [PDF](https://thethunda01.github.io/beyond-the-bug/ape/beyond-the-bug-ape.pdf) · [EPUB](https://thethunda01.github.io/beyond-the-bug/ape/beyond-the-bug-ape.epub)\
+How can two reports agree on the totals but keep different records? [Choose which records to keep](https://thethunda01.github.io/beyond-the-bug/ape/selection.html#table-groups) in the first of three synthetic examples.
+
+**[Integrative Learning Experience (ILE)](https://thethunda01.github.io/beyond-the-bug/ile/)** · [PDF](https://thethunda01.github.io/beyond-the-bug/ile/beyond-the-bug-ile.pdf) · [EPUB](https://thethunda01.github.io/beyond-the-bug/ile/beyond-the-bug-ile.epub)\
+Seven isolates raise a question for a fictional hospital team. Compare the [distance matrix](https://thethunda01.github.io/beyond-the-bug/ile/relationships.html#table-matrix) with the [timeline](https://thethunda01.github.io/beyond-the-bug/ile/response.html#diagram-timeline) to decide which exposures warrant a closer look.
+
+[Try the interactive studies](https://thethunda01.github.io/beyond-the-bug/#studies) · [Teaching data and calculations](https://github.com/TheThunda01/beyond-the-bug#build-the-books)
 
 ## Explore the work
+
+[Guide to all 16 projects](PROJECT_GUIDE.md) · [My writing in Public Health Post](https://publichealthpost.org/disease/ais-least-glamorous-job/) · [LinkedIn](https://www.linkedin.com/in/brandon-huynh-mph-0326b7319/)
 
 | Question | Where to start |
 | --- | --- |
@@ -13,14 +30,6 @@ I’m a public health researcher and molecular laboratory scientist. I study how
 | Does a model benefit from related examples? | [Test the same 604 structures](https://github.com/TheThunda01/molecular-solubility-benchmark/tree/main/studies/scaffold-exchange) with and without related structures in training. |
 | Can you trace a claim to its source? | [Open EvidenceTrail](https://thethunda01.github.io/evidencetrail/), select **Run demo audit** and search for `R005`. Row 6 needs a source location. |
 | When does a model miss the mark? | [Compare four GFP runs](#when-a-prediction-fell-short) or [see how the scoring window changes a simulated result](https://github.com/TheThunda01/mapk-dynamics-lab#when-did-the-fixed-schedule-do-better). |
-
-## Beyond the Bug
-
-My two books explore how to interpret antimicrobial resistance surveillance data. In the [Applied Practice Experience guide](https://thethunda01.github.io/beyond-the-bug/ape/), two reports agree on the totals but keep different records. Three synthetic examples show how to check the links behind a chart.
-
-The [Integrative Learning Experience handbook](https://thethunda01.github.io/beyond-the-bug/ile/) follows seven isolates from a fictional hospital. Compare the [distance matrix](https://thethunda01.github.io/beyond-the-bug/ile/relationships.html#table-matrix) with the [timeline](https://thethunda01.github.io/beyond-the-bug/ile/response.html#diagram-timeline) to decide which exposures warrant a closer look.
-
-[PDF and EPUB editions](https://thethunda01.github.io/beyond-the-bug/#books) · [Teaching data and calculations](https://github.com/TheThunda01/beyond-the-bug#build-the-books)
 
 ## Why is Bogotá hatched on the dengue map?
 
