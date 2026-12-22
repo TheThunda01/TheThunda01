@@ -4,18 +4,21 @@ I’m a public health researcher and molecular laboratory scientist. I study how
 
 ## Beyond the Bug
 
-[Two books on antimicrobial resistance surveillance](https://thethunda01.github.io/beyond-the-bug/) · [Read the APE](https://thethunda01.github.io/beyond-the-bug/ape/) · [Read the ILE](https://thethunda01.github.io/beyond-the-bug/ile/)
+Two books on antimicrobial resistance surveillance.\
+[Read the APE](https://thethunda01.github.io/beyond-the-bug/ape/) · [Read the ILE](https://thethunda01.github.io/beyond-the-bug/ile/) · [Open the library](https://thethunda01.github.io/beyond-the-bug/)
 
 <p align="center">
   <a href="https://thethunda01.github.io/beyond-the-bug/ape/"><img src="https://raw.githubusercontent.com/TheThunda01/beyond-the-bug/main/books/ape/cover.jpg" width="36%" alt="Read Beyond the Bug — Applied Practice Experience (APE) on data integration"></a>&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://thethunda01.github.io/beyond-the-bug/ile/"><img src="https://raw.githubusercontent.com/TheThunda01/beyond-the-bug/main/books/ile/cover.jpg" width="36%" alt="Read Beyond the Bug — Integrative Learning Experience (ILE) on genomic epidemiology"></a>
 </p>
 
-**[Applied Practice Experience (APE)](https://thethunda01.github.io/beyond-the-bug/ape/)** · [PDF](https://thethunda01.github.io/beyond-the-bug/ape/beyond-the-bug-ape.pdf) · [EPUB](https://thethunda01.github.io/beyond-the-bug/ape/beyond-the-bug-ape.epub)\
-How can two reports agree on the totals but keep different records? [Choose which records to keep](https://thethunda01.github.io/beyond-the-bug/ape/selection.html#table-groups) in the first of three synthetic examples.
+**[Applied Practice Experience (APE)](https://thethunda01.github.io/beyond-the-bug/ape/)**\
+How can two reports agree on the totals but keep different records? [Choose which records to keep](https://thethunda01.github.io/beyond-the-bug/ape/selection.html#table-groups) in the first of three synthetic examples.\
+[APE PDF](https://thethunda01.github.io/beyond-the-bug/ape/beyond-the-bug-ape.pdf) · [APE EPUB](https://thethunda01.github.io/beyond-the-bug/ape/beyond-the-bug-ape.epub)
 
-**[Integrative Learning Experience (ILE)](https://thethunda01.github.io/beyond-the-bug/ile/)** · [PDF](https://thethunda01.github.io/beyond-the-bug/ile/beyond-the-bug-ile.pdf) · [EPUB](https://thethunda01.github.io/beyond-the-bug/ile/beyond-the-bug-ile.epub)\
-Seven isolates raise a question for a fictional hospital team. Compare the [distance matrix](https://thethunda01.github.io/beyond-the-bug/ile/relationships.html#table-matrix) with the [timeline](https://thethunda01.github.io/beyond-the-bug/ile/response.html#diagram-timeline) to decide which exposures warrant a closer look.
+**[Integrative Learning Experience (ILE)](https://thethunda01.github.io/beyond-the-bug/ile/)**\
+Seven isolates raise a question for a fictional hospital team. Compare the [distance matrix](https://thethunda01.github.io/beyond-the-bug/ile/relationships.html#table-matrix) with the [timeline](https://thethunda01.github.io/beyond-the-bug/ile/response.html#diagram-timeline) to decide which exposures warrant a closer look.\
+[ILE PDF](https://thethunda01.github.io/beyond-the-bug/ile/beyond-the-bug-ile.pdf) · [ILE EPUB](https://thethunda01.github.io/beyond-the-bug/ile/beyond-the-bug-ile.epub)
 
 [Try the interactive studies](https://thethunda01.github.io/beyond-the-bug/#studies) · [Teaching data and calculations](https://github.com/TheThunda01/beyond-the-bug#build-the-books)
 
