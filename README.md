@@ -5,7 +5,7 @@ I’m a public health researcher and molecular laboratory scientist. I study how
 ## Beyond the Bug
 
 Two books on antimicrobial resistance surveillance.\
-[Read the APE](https://thethunda01.github.io/beyond-the-bug/ape/) · [Read the ILE](https://thethunda01.github.io/beyond-the-bug/ile/) · [Open the library](https://thethunda01.github.io/beyond-the-bug/)
+[Read the APE](https://thethunda01.github.io/beyond-the-bug/ape/) · [Read the ILE](https://thethunda01.github.io/beyond-the-bug/ile/) · [Library](https://thethunda01.github.io/beyond-the-bug/)
 
 <p align="center">
   <a href="https://thethunda01.github.io/beyond-the-bug/ape/"><img src="https://raw.githubusercontent.com/TheThunda01/beyond-the-bug/main/books/ape/cover.jpg" width="36%" alt="Read Beyond the Bug — Applied Practice Experience (APE) on data integration"></a>&nbsp;&nbsp;&nbsp;&nbsp;
