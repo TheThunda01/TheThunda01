@@ -2,10 +2,12 @@
 
 I’m a public health researcher and molecular laboratory scientist. I study how missing records, measurement choices and model assumptions change what we can conclude from data.
 
+[Research website](https://thethunda01.github.io/beyond-the-bug/) · [All 16 projects](PROJECT_GUIDE.md) · [Writing](https://publichealthpost.org/authors/brandon-huynh/)
+
 ## Beyond the Bug
 
 Two books on antimicrobial resistance surveillance.\
-[Read the APE](https://thethunda01.github.io/beyond-the-bug/ape/) · [Read the ILE](https://thethunda01.github.io/beyond-the-bug/ile/) · [Library](https://thethunda01.github.io/beyond-the-bug/)
+[Read the APE](https://thethunda01.github.io/beyond-the-bug/ape/) · [Read the ILE](https://thethunda01.github.io/beyond-the-bug/ile/) · [Library](https://thethunda01.github.io/beyond-the-bug/#books)
 
 <p align="center">
   <a href="https://thethunda01.github.io/beyond-the-bug/ape/"><img src="https://raw.githubusercontent.com/TheThunda01/beyond-the-bug/main/books/ape/cover.jpg" width="36%" alt="Read Beyond the Bug — Applied Practice Experience (APE) on data integration"></a>&nbsp;&nbsp;&nbsp;&nbsp;
@@ -13,26 +15,27 @@ Two books on antimicrobial resistance surveillance.\
 </p>
 
 **[Applied Practice Experience (APE)](https://thethunda01.github.io/beyond-the-bug/ape/)**\
-How can two reports agree on the totals but keep different records? [Choose which records to keep](https://thethunda01.github.io/beyond-the-bug/ape/selection.html#table-groups) in the first of three synthetic examples.\
+Three synthetic exercises on selecting, linking and displaying records. [See how two rules can keep different records but give the same totals](https://thethunda01.github.io/beyond-the-bug/ape/selection.html#table-groups).\
 [APE PDF](https://thethunda01.github.io/beyond-the-bug/ape/beyond-the-bug-ape.pdf) · [APE EPUB](https://thethunda01.github.io/beyond-the-bug/ape/beyond-the-bug-ape.epub)
 
 **[Integrative Learning Experience (ILE)](https://thethunda01.github.io/beyond-the-bug/ile/)**\
-Seven isolates raise a question for a fictional hospital team. Compare the [distance matrix](https://thethunda01.github.io/beyond-the-bug/ile/relationships.html#table-matrix) with the [timeline](https://thethunda01.github.io/beyond-the-bug/ile/response.html#diagram-timeline) to decide which exposures warrant a closer look.\
+A fictional hospital team investigates seven isolates. Compare the [distance matrix](https://thethunda01.github.io/beyond-the-bug/ile/relationships.html#table-matrix) with the [timeline](https://thethunda01.github.io/beyond-the-bug/ile/response.html#diagram-timeline) to decide which exposures warrant a closer look.\
 [ILE PDF](https://thethunda01.github.io/beyond-the-bug/ile/beyond-the-bug-ile.pdf) · [ILE EPUB](https://thethunda01.github.io/beyond-the-bug/ile/beyond-the-bug-ile.epub)
 
 [Try the interactive studies](https://thethunda01.github.io/beyond-the-bug/#studies) · [Teaching data and calculations](https://github.com/TheThunda01/beyond-the-bug#build-the-books)
 
 ## Explore the work
 
-[Guide to all 16 projects](PROJECT_GUIDE.md) · [My writing in Public Health Post](https://publichealthpost.org/disease/ais-least-glamorous-job/) · [LinkedIn](https://www.linkedin.com/in/brandon-huynh-mph-0326b7319/)
-
-| Question | Where to start |
+| Selected research | Evidence to explore |
 | --- | --- |
-| Can one week change the comparison? | In [Putumayo](https://thethunda01.github.io/colombia-dengue-atlas/weeks.html), the dengue count fell by 21 cases from 2020 to 2021. Compare weeks 1–52 in each year and it rose by 7. [Ver en español](https://thethunda01.github.io/colombia-dengue-atlas/semanas.html) |
-| Who contributed to the average? | [Compare two resistance indicators](https://thethunda01.github.io/beyond-the-bug/chapters/comparison.html#reporting-panel) across all reporting countries and territories, then keep only those present in both years. |
-| Does a model benefit from related examples? | [Test the same 604 structures](https://github.com/TheThunda01/molecular-solubility-benchmark/tree/main/studies/scaffold-exchange) with and without related structures in training. |
-| Can you trace a claim to its source? | [Open EvidenceTrail](https://thethunda01.github.io/evidencetrail/), select **Run demo audit** and search for `R005`. Row 6 needs a source location. |
-| When does a model miss the mark? | [Compare four GFP runs](#when-a-prediction-fell-short) or [see how the scoring window changes a simulated result](https://github.com/TheThunda01/mapk-dynamics-lab#when-did-the-fixed-schedule-do-better). |
+| [Colombia Dengue Atlas](https://github.com/TheThunda01/colombia-dengue-atlas) | In Putumayo, [compare the 2020 and 2021 counts](https://thethunda01.github.io/colombia-dengue-atlas/weeks.html). How does one extra week change the result? [En español](https://thethunda01.github.io/colombia-dengue-atlas/semanas.html) |
+| [Surveillance data quality](https://github.com/TheThunda01/surveillance-data-quality) | [Check the test counts](https://github.com/TheThunda01/surveillance-data-quality/blob/main/docs/denominator-visualization.md#check-the-hmpv-calculation) behind two estimates of respiratory virus positivity. |
+| [Molecular solubility](https://github.com/TheThunda01/molecular-solubility-benchmark) | [Test the same 604 structures](https://github.com/TheThunda01/molecular-solubility-benchmark/tree/main/studies/scaffold-exchange) with and without related compounds in training. |
+| [GFP active learning](https://github.com/TheThunda01/gfp-active-learning) | Did a narrower shortlist help predict brightness? [Compare four runs](https://thethunda01.github.io/gfp-active-learning/#evaluation=distant_test&sample=11). |
+| [Pasilla expression QC](https://github.com/TheThunda01/pasilla-expression-qc) | [Match seven RNA sequencing libraries](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/docs/sample-reconciliation.md) and compare the archive and package totals. |
+
+<details>
+<summary><strong>Dengue case study</strong> · Missing weeks and reported zeros</summary>
 
 ## Why is Bogotá hatched on the dengue map?
 
@@ -43,6 +46,11 @@ For dengue event 210, Colombia’s [weekly surveillance table](https://github.co
 ![Antioquia recorded 4,980 dengue cases in 2019. The weekly count peaked at 155 in weeks 23 and 27. Hatching marks all 52 weeks with no records for Bogotá.](docs/images/dengue-reporting-coverage.png)
 
 Each bar sums the published municipal counts for one week. Even a week with records can miss cases. [Download the department totals](https://raw.githubusercontent.com/TheThunda01/colombia-dengue-atlas/v1.1.0/data/processed/map_comparison.csv) · [Source and reuse terms](https://github.com/TheThunda01/colombia-dengue-atlas/blob/v1.1.0/DATA_LICENSE.md)
+
+</details>
+
+<details>
+<summary><strong>GFP case study</strong> · What changed between 128 and 384 labels?</summary>
 
 ## When a prediction fell short
 
@@ -61,11 +69,12 @@ What if we compare the combined rule with **diversity alone**? At each checkpoin
 
 I subtracted the diversity-only rule’s root mean squared error (RMSE) from the combined rule’s RMSE. A negative difference favors the combined rule. The rules learned from different records, so their overlap alone cannot explain the error gap. [All four starting samples](https://github.com/TheThunda01/gfp-active-learning/blob/main/experiments/shortlist_review/results/seed_comparison.csv) · [Replay limits](https://github.com/TheThunda01/gfp-active-learning/tree/main/experiments/shortlist_review)
 
+</details>
+
 ## More of my work
 
-- [Surveillance data quality](https://github.com/TheThunda01/surveillance-data-quality#why-the-percentage-went-up) shows why removing three weeks of observations raised an overall percentage.
-- [Review Compass](https://github.com/TheThunda01/review-compass/blob/main/examples/sample-plan.md) walks through a review question, eligibility criteria and a draft search.
-- [Pasilla expression QC](https://github.com/TheThunda01/pasilla-expression-qc/blob/main/docs/sample-reconciliation.md) matches seven RNA sequencing libraries to public records and explains why the package and archive totals need separate labels.
-- [Nature's Perfume Lab](https://github.com/TheThunda01/natures-perfume-lab#try-the-explorer) follows ten carbon labels through three molecular drawings.
+[Compare resistance indicators](https://thethunda01.github.io/beyond-the-bug/chapters/comparison.html#reporting-panel) · [Audit sources in EvidenceTrail](https://thethunda01.github.io/evidencetrail/) · [Plan a review](https://github.com/TheThunda01/review-compass/blob/main/examples/sample-plan.md) · [Fit enzyme curves](https://github.com/TheThunda01/enzyme-kinetics-workbench) · [Compare MAPK simulations](https://github.com/TheThunda01/mapk-dynamics-lab#when-did-the-fixed-schedule-do-better) · [Explore plant aromas](https://github.com/TheThunda01/natures-perfume-lab)
+
+[Public Health Post essays](https://thethunda01.github.io/beyond-the-bug/#writing) · [ORCID](https://orcid.org/0009-0005-5558-6621) · [LinkedIn](https://www.linkedin.com/in/brandon-huynh-mph-0326b7319/)
 
 [Methods and standards](PORTFOLIO_STANDARDS.md) · [Sources](REFERENCES.md) · [Maintenance](MAINTENANCE.md) · [Current work and next question](PORTFOLIO_PLAN.md#next-direction-mapk-measurement-selection)

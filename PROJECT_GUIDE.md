@@ -2,6 +2,8 @@
 
 Find a project by the question you want to answer. Each of the 16 titles opens its repository. The links under each title lead to the data, calculations or interactive example.
 
+[Research website](https://thethunda01.github.io/beyond-the-bug/) · [Featured studies](https://thethunda01.github.io/beyond-the-bug/#research) · [Public Health Post essays](https://thethunda01.github.io/beyond-the-bug/#writing)
+
 ## Choose a starting point
 
 - **Public health** · [Read a dengue map](#colombia-dengue-surveillance-atlas), then [check the test counts behind a percentage](#surveillance-data-quality).
